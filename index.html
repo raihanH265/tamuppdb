@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sistem PPDB SIT Al Madani</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1466,6 +1466,7 @@
     // PENYIMPANAN TERPANTAU & PENYEGARAN DATA
     // ==========================================
     const saveState = { pending: 0, failed: [], justSaved: false, okTimer: null };
+    let saveChain = Promise.resolve(); // simpan berurutan: GAS tidak menjamin urutan request paralel
     function setSaveChip() {
         const el = $('saveChip');
         if (saveState.failed.length) {
@@ -1481,14 +1482,16 @@
             saveState.failed = saveState.failed.filter(x => !(x.id === p.id && x.type === p.type));
             saveState.failed.push(p); setSaveChip(); toast(msg);
         };
-        return api(Object.assign({ action: 'updateRow' }, p)).then(r => {
+        const run = () => api(Object.assign({ action: 'updateRow' }, p)).then(r => {
             saveState.pending--;
             if (r && r.success) {
+                saveState.failed = saveState.failed.filter(x => !(x.id === p.id && x.type === p.type)); // retry lama tidak boleh menimpa yang baru
                 saveState.justSaved = true; clearTimeout(saveState.okTimer);
                 saveState.okTimer = setTimeout(() => { saveState.justSaved = false; setSaveChip(); }, 2500);
                 setSaveChip();
             } else fail('Perubahan belum tersimpan: ' + ((r && r.error) || ''));
         }).catch(() => { saveState.pending--; fail('Gangguan jaringan! Perubahan belum tersimpan.'); });
+        return (saveChain = saveChain.then(run));
     }
     function retrySaves() { const list = saveState.failed.splice(0); setSaveChip(); list.forEach(trackSave); }
     window.addEventListener('beforeunload', e => { if (saveState.pending || saveState.failed.length) { e.preventDefault(); e.returnValue = ''; } });
