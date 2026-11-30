@@ -1232,14 +1232,7 @@
         if(idx !== -1) {
             const cur = dbData[idx][type]; // onblur juga terpanggil tanpa perubahan: jangan kirim simpan
             if(String(cur == null || cur === '-' ? '' : cur) === val) return;
-            if(type === 'ket') {
-                dbData[idx].ket = val;
-            } else if(type === 'gel') { dbData[idx].gel = val; }
-            else if(type === 'siswa') { dbData[idx].siswa = val; }
-            else if(type === 'jk') { dbData[idx].jk = val; }
-            else if(type === 'usia') { dbData[idx].usia = val; }
-            else if(type === 'ts_lanjut') { dbData[idx].ts_lanjut = val; }
-            else if(type === 'nopend') { dbData[idx].nopend = val; }
+            dbData[idx][type] = val;
         }
         
         if (['siswa', 'usia', 'nopend', 'ts_lanjut'].indexOf(type) !== -1) scheduleRender(); else renderDashboard();
@@ -2183,9 +2176,8 @@
         else {
             dataTampil = dataUnit.filter(d => d.ket === 'Lanjut');
             dataTampil.sort((a,b) => {
-                if(a.nopend && b.nopend) {
-                    return a.nopend.localeCompare(b.nopend);
-                }
+                if(!a.nopend !== !b.nopend) return a.nopend ? -1 : 1; // yang punya No. Pendaftaran di depan (sama dengan PDF di Code.gs)
+                if(a.nopend) return a.nopend.localeCompare(b.nopend);
                 return (new Date(a.ts_lanjut) || 0) - (new Date(b.ts_lanjut) || 0);
             });
             dataTampil = applySort(dataTampil, 'lanjut');
@@ -2381,13 +2373,16 @@
     }
 
     // EXPORT PDF
+    let pdfBusy = false; // satu laporan sekali jalan: tiap klik = satu pekerjaan di GAS
     function triggerPDF(mode) {
+        if (pdfBusy) return toast('Laporan sebelumnya masih diproses...', 'info');
+        pdfBusy = true;
         toast('Sedang memproses laporan ' + currentUnit + ' (' + mode + ')...', 'info');
         api({ action: 'generatePDF', jenjang: currentUnit, mode: mode })
         .then(data => {
             if(data.success && data.base64) downloadBase64Pdf(data.name, data.base64);
             else toast('Gagal membuat PDF: ' + data.error);
-        }).catch(() => toast('Gangguan jaringan saat membuat PDF.'));
+        }).catch(() => toast('Gangguan jaringan saat membuat PDF.')).finally(() => { pdfBusy = false; });
     }
     function downloadBase64Pdf(name, b64) {
         const bin = atob(b64), arr = new Uint8Array(bin.length);
