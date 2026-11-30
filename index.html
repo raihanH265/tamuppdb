@@ -1230,6 +1230,8 @@
     function updateData(id, type, val) {
         let idx = dbData.findIndex(d => d.id === id);
         if(idx !== -1) {
+            const cur = dbData[idx][type]; // onblur juga terpanggil tanpa perubahan: jangan kirim simpan
+            if(String(cur == null || cur === '-' ? '' : cur) === val) return;
             if(type === 'ket') {
                 dbData[idx].ket = val;
             } else if(type === 'gel') { dbData[idx].gel = val; }
