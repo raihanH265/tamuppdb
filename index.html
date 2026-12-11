@@ -362,10 +362,6 @@
         .sort-ar.on { color: var(--primary); }
         #dataTable.dense tbody td { padding-top: .45rem; padding-bottom: .45rem; }
         #dataTable.dense .table-input { padding: .3rem .55rem; }
-        @media (hover: hover) and (min-width: 768px) {
-            #tableBody .act-btns { opacity: 0; transition: opacity .15s; }
-            #tableBody tr:hover .act-btns, #tableBody tr:focus-within .act-btns { opacity: 1; }
-        }
 
         /* ===== Sidebar dapat diciutkan (desktop) ===== */
         @media (min-width: 768px) {
@@ -647,6 +643,7 @@
                     </div>
                     <div id="filterInfo" class="text-xs text-slate-400 mt-2 min-h-[1rem]"></div>
                 </div>
+                <div class="hidden md:block px-4 mt-1"><input type="range" id="tblSlider" min="0" value="0" aria-label="Geser tabel ke samping" class="w-full accent-primary cursor-pointer" hidden></div>
                 <div id="tblWrap" data-lenis-prevent class="hidden md:block px-4 pb-4 pt-0 mt-3 overflow-auto min-h-[300px] md:max-h-[65vh]">
                     <table id="dataTable" class="w-full text-left text-sm">
                         <thead id="tableHead"></thead>
@@ -1043,7 +1040,24 @@
         feather.replace();
         $('f_tanggal').value = new Date().toISOString().split('T')[0];
         initSmoothScrollAndMotion();
+        initTableSlider();
     });
+
+    // Slider di atas tabel: scrollbar asli disembunyikan dan letaknya di dasar tabel
+    function initTableSlider() {
+        const wrap = $('tblWrap'), slider = $('tblSlider');
+        const sync = () => {
+            const max = wrap.scrollWidth - wrap.clientWidth;
+            slider.hidden = max <= 1;
+            slider.max = max;
+            slider.value = wrap.scrollLeft;
+        };
+        slider.addEventListener('input', () => { wrap.scrollLeft = slider.value; });
+        wrap.addEventListener('scroll', sync);
+        const ro = new ResizeObserver(sync);
+        ro.observe(wrap);
+        ro.observe($('dataTable'));
+    }
 
     // ==========================================
     // FUNGSI JEMBATAN KE GOOGLE SCRIPT
