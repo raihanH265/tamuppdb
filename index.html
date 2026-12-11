@@ -43,7 +43,7 @@
             theme: {
                 extend: {
                     fontFamily: { sans: ['"IBM Plex Sans"', 'sans-serif'] },
-                    borderRadius: { xl: '10px', '2xl': '16px', '3xl': '16px' },
+                    borderRadius: { xl: '8px', '2xl': '12px', '3xl': '16px' },
                     colors: { primary: '#1F5F4A', primaryDark: '#174A3A', surface: '#FAFAF9',
                         slate: {50: '#FAFAF9', 100: '#F2F2F0', 200: '#E4E4E0', 300: '#D0D0CB', 400: '#9A9A94', 500: '#6A6A66', 600: '#52524E', 700: '#3F3F3B', 800: '#2A2A27', 900: '#1C1C1A'},
                         indigo: {50: '#EEF4F1', 100: '#DCE9E3', 200: '#BBD3C8', 300: '#8FB5A5', 400: '#5A8F7B', 500: '#2F7A60', 600: '#1F5F4A', 700: '#174A3A', 800: '#11382C', 900: '#0B2820'}, violet: {50: '#EEF4F1', 100: '#DCE9E3', 200: '#BBD3C8', 300: '#8FB5A5', 400: '#5A8F7B', 500: '#2F7A60', 600: '#1F5F4A', 700: '#174A3A', 800: '#11382C', 900: '#0B2820'}, purple: {50: '#EEF4F1', 100: '#DCE9E3', 200: '#BBD3C8', 300: '#8FB5A5', 400: '#5A8F7B', 500: '#2F7A60', 600: '#1F5F4A', 700: '#174A3A', 800: '#11382C', 900: '#0B2820'} }
@@ -409,20 +409,27 @@
         .set-input:focus { background: rgba(255, 255, 255, 0.96); border-color: var(--primary); box-shadow: 0 0 0 3px rgba(31, 95, 74, .18); }
         .set-card { background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.85); border-radius: 1rem; box-shadow: 0 8px 26px -6px rgba(31, 95, 74, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9); transition: border-color .15s, box-shadow .15s; }
         .set-card:focus-within { border-color: #BBD3C8; box-shadow: 0 8px 24px -6px rgba(31, 95, 74, .22); }
-            /* ===== Tampilan baru: permukaan solid, satu aksen, tanpa kilau ===== */
+            /* ===== Tampilan baru: permukaan solid, satu aksen, mengikuti contoh ===== */
         body { font-variant-numeric: tabular-nums; }
         b, strong, th { font-weight: 500; }
         .blogger-wrapper { background: var(--bg); }
         .glass-panel, .glass-card, .m-card { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; border: 1px solid var(--line); box-shadow: none; }
         .glass-sidebar { background: #FAFAF9; -webkit-backdrop-filter: none; backdrop-filter: none; border-color: var(--line); box-shadow: none; }
-        .glass-input, .table-input { background: #fff !important; -webkit-backdrop-filter: none; backdrop-filter: none; border: 1px solid #D0D0CB !important; }
-        .glass-input:focus, .table-input:focus { border-color: var(--primary) !important; box-shadow: 0 0 0 3px rgba(31, 95, 74, .15); }
-        #tableHead th { background: #FAFAF9; -webkit-backdrop-filter: none; backdrop-filter: none; }
+        .glass-input, .set-input { background: #fff !important; -webkit-backdrop-filter: none; backdrop-filter: none; border: 1px solid #D0D0CB !important; border-radius: 8px; }
+        .glass-input:focus, .set-input:focus, .table-input:focus { border-color: var(--primary) !important; box-shadow: 0 0 0 3px rgba(31, 95, 74, .15); }
+        .table-input { background: transparent !important; -webkit-backdrop-filter: none; backdrop-filter: none; border: 1px solid transparent !important; border-radius: 8px; }
+        .table-input:hover { border-color: #D0D0CB !important; background: #fff !important; }
+        .table-input:focus { background: #fff !important; }
+        .is-dup { background: rgba(255, 251, 235, 0.85) !important; border-color: #F59E0B !important; }
+        #tableHead th { background: #FAFAF9; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 -1px 0 var(--line); }
         table thead th { letter-spacing: 0; }
+        #tableBody tr { border-bottom: 1px solid #EDEDEA; }
         .m-field label { text-transform: none; letter-spacing: 0; font-size: .75rem; font-weight: 500; color: #6A6A66; }
         .m-title, .m-chip, .save-chip { font-weight: 500; }
         .logo-unit { filter: none; }
         .nav-item.active { background-color: #E9E9E6 !important; color: var(--ink) !important; box-shadow: inset 0 0 0 1px #DADAD5; }
+        .sub-tab { background: none !important; box-shadow: none !important; border-bottom: 2px solid transparent; margin-bottom: -1px; border-radius: 0; }
+        .sub-tab.text-primary { color: var(--ink) !important; border-bottom-color: var(--primary); }
         #btnSubmit::after, #btnLogin::after, #btnSimpanSet::after, #btnSimpanEdit::after { display: none; }
         @media (hover: hover) {
             #btnSubmit:not(:disabled):hover, #btnLogin:not(:disabled):hover, #btnSimpanSet:not(:disabled):hover, #btnSimpanEdit:not(:disabled):hover,
@@ -444,10 +451,10 @@
     
     <!-- 1. VIEW: FORMULIR PUBLIK -->
     <div id="viewForm" class="min-h-screen py-10 px-4 flex justify-center items-start">
-        <div class="glass-panel w-full max-w-3xl rounded-2xl p-8">
+        <div class="glass-panel w-full max-w-3xl rounded-3xl p-6 md:p-10">
             <div class="flex flex-col md:flex-row justify-between items-center mb-8 border-b border-slate-200/60 pb-6">
                 <div class="mb-4 md:mb-0 text-center md:text-left">
-                    <h1 class="text-2xl font-medium text-slate-900">Buku Tamu Survei PPDB</h1>
+                    <h1 class="text-2xl font-medium text-slate-900">Buku tamu survei PPDB</h1>
                     <p class="text-slate-500 text-sm">SIT Al Madani Kuningan - Jawa Barat</p>
                 </div>
                 <div class="flex space-x-3">
@@ -535,7 +542,7 @@
 
                 <p class="f-err" id="err_sub"></p>
                 <div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>Website <input type="text" id="f_website" name="website" tabindex="-1" autocomplete="off"></label></div>
-                <button type="submit" id="btnSubmit" class="w-full bg-primary hover:bg-primaryDark text-white font-medium py-4 rounded-2xl shadow-lg transition-colors mt-6 flex justify-center items-center">
+                <button type="submit" id="btnSubmit" class="w-full bg-primary hover:bg-primaryDark text-white font-medium py-3 rounded-xl shadow-lg transition-colors mt-6 flex justify-center items-center">
                     <i data-feather="send" class="w-5 h-5 mr-2"></i> Kirim Buku Tamu
                 </button>
             </form>
@@ -554,32 +561,30 @@
 
     <!-- 2. VIEW: LOGIN ADMIN -->
     <div id="viewLogin" class="hidden min-h-screen flex items-center justify-center p-4">
-        <div class="glass-panel w-full max-w-sm rounded-2xl p-8 text-center">
-            <div class="bg-indigo-100/85 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-primary"><i data-feather="lock" class="w-8 h-8"></i></div>
-            <h2 class="text-2xl font-medium text-slate-900 mb-6">Admin PPDB</h2>
+        <div class="glass-panel w-full max-w-[360px] rounded-3xl p-8">
+            <h2 class="text-xl font-medium text-slate-900 mb-6">Admin PPDB</h2>
             <form onsubmit="doLogin(event)" class="space-y-4 text-left">
                 <input type="text" id="l_user" placeholder="Username" class="w-full glass-input rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-primary" required>
                 <input type="password" id="l_pass" placeholder="Password" class="w-full glass-input rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-primary" required>
-                <button type="submit" id="btnLogin" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-medium py-3 rounded-xl transition-colors shadow-lg shadow-slate-900/15">Masuk</button>
+                <button type="submit" id="btnLogin" class="w-full bg-primary hover:bg-primaryDark text-white font-medium py-3 rounded-xl transition-colors shadow-lg shadow-slate-900/15">Masuk</button>
             </form>
-            <button onclick="switchView('form')" class="mt-4 text-sm text-primary">Kembali ke Form</button>
+            <button onclick="switchView('form')" class="mt-4 block mx-auto text-sm text-primary">Kembali ke form</button>
         </div>
     </div>
 
     <!-- 3. VIEW: DASHBOARD ADMIN -->
     <div id="viewAdmin" class="hidden min-h-screen md:h-screen md:overflow-hidden flex flex-col md:flex-row">
-        <div id="sideBar" class="w-full md:w-64 glass-sidebar md:h-screen md:overflow-y-auto border-r border-white/80 flex flex-row md:flex-col items-center md:items-stretch justify-between md:justify-start px-4 py-3 md:p-6 md:rounded-r-[32px] sticky top-0 md:relative z-20 md:z-10">
+        <div id="sideBar" class="w-full md:w-64 glass-sidebar md:h-screen md:overflow-y-auto border-r border-slate-200 flex flex-row md:flex-col items-center md:items-stretch justify-between md:justify-start px-4 py-3 md:p-6 sticky top-0 md:relative z-20 md:z-10">
             <div class="sb-head flex items-center justify-between md:mb-10">
                 <div class="flex items-center space-x-3">
-                    <div class="bg-primary text-white p-2 rounded-xl shadow-md"><i data-feather="grid"></i></div>
-                    <h2 class="font-medium text-base md:text-lg text-slate-900 leading-tight">Admin<br class="hidden md:block"> PPDB</h2>
+                    <h2 class="font-medium text-base text-slate-900">Admin PPDB</h2>
                 </div>
                 <button type="button" onclick="toggleSidebar()" id="btnSide" title="Ciutkan menu" aria-label="Ciutkan menu" class="hidden md:flex items-center justify-center p-1.5 rounded-lg text-slate-400 hover:text-primary hover:bg-white/60 transition-colors"><i data-feather="chevrons-left" class="w-4 h-4"></i></button>
             </div>
-            <nav class="fixed md:static bottom-0 inset-x-0 z-30 flex md:block justify-around gap-1 md:gap-0 bg-white/85 md:bg-transparent md:backdrop-blur-none border-t md:border-0 border-white/80 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:p-0 md:space-y-2 md:flex-1 shadow-[0_-4px_20px_rgba(99,102,241,0.08)] md:shadow-none">
-                <a href="#" onclick="switchUnit('TK IT')" id="nav_TK IT" class="nav-item flex flex-col md:flex-row flex-1 md:flex-none items-center justify-center md:justify-start p-2 md:p-3 rounded-xl text-[11px] md:text-base text-slate-500 hover:bg-white/60 transition-colors font-medium"><i data-feather="smile" class="w-5 h-5 mr-0 md:mr-3 mb-0.5 md:mb-0"></i> TK IT</a>
-                <a href="#" onclick="switchUnit('SD IT')" id="nav_SD IT" class="nav-item flex flex-col md:flex-row flex-1 md:flex-none items-center justify-center md:justify-start p-2 md:p-3 rounded-xl text-[11px] md:text-base text-slate-500 hover:bg-white/60 transition-colors font-medium"><i data-feather="book-open" class="w-5 h-5 mr-0 md:mr-3 mb-0.5 md:mb-0"></i> SD IT</a>
-                <a href="#" onclick="switchUnit('SMP IT')" id="nav_SMP IT" class="nav-item flex flex-col md:flex-row flex-1 md:flex-none items-center justify-center md:justify-start p-2 md:p-3 rounded-xl text-[11px] md:text-base text-slate-500 hover:bg-white/60 transition-colors font-medium"><i data-feather="monitor" class="w-5 h-5 mr-0 md:mr-3 mb-0.5 md:mb-0"></i> SMP IT</a>
+            <nav class="fixed md:static bottom-0 inset-x-0 z-30 flex md:block justify-around gap-1 md:gap-0 bg-white/85 md:bg-transparent md:backdrop-blur-none border-t md:border-0 border-slate-200 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:p-0 md:space-y-2 md:flex-1 shadow-[0_-4px_20px_rgba(99,102,241,0.08)] md:shadow-none">
+                <a href="#" onclick="switchUnit('TK IT')" id="nav_TK IT" class="nav-item flex flex-col md:flex-row flex-1 md:flex-none items-center justify-center md:justify-start p-2 md:p-3 rounded-xl text-[11px] md:text-sm text-slate-600 hover:bg-white/60 transition-colors font-medium"><i data-feather="smile" class="w-5 h-5 mr-0 md:mr-3 mb-0.5 md:mb-0"></i> TK IT</a>
+                <a href="#" onclick="switchUnit('SD IT')" id="nav_SD IT" class="nav-item flex flex-col md:flex-row flex-1 md:flex-none items-center justify-center md:justify-start p-2 md:p-3 rounded-xl text-[11px] md:text-sm text-slate-600 hover:bg-white/60 transition-colors font-medium"><i data-feather="book-open" class="w-5 h-5 mr-0 md:mr-3 mb-0.5 md:mb-0"></i> SD IT</a>
+                <a href="#" onclick="switchUnit('SMP IT')" id="nav_SMP IT" class="nav-item flex flex-col md:flex-row flex-1 md:flex-none items-center justify-center md:justify-start p-2 md:p-3 rounded-xl text-[11px] md:text-sm text-slate-600 hover:bg-white/60 transition-colors font-medium"><i data-feather="monitor" class="w-5 h-5 mr-0 md:mr-3 mb-0.5 md:mb-0"></i> SMP IT</a>
             </nav>
             <div class="flex md:block gap-1 md:border-t border-slate-200/60 md:pt-4 md:mt-4">
                 <button onclick="openSettings()" title="Pengaturan" aria-label="Pengaturan" class="md:w-full text-left flex items-center p-2.5 md:p-3 text-sm text-slate-500 hover:text-primary transition-colors"><i data-feather="settings" class="w-5 h-5 md:w-4 md:h-4 md:mr-2"></i><span class="hidden md:inline">Pengaturan</span></button>
@@ -591,7 +596,7 @@
           <div id="adminContent">
             <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-3 mb-4 md:mb-8">
                 <div>
-                    <h2 class="text-xl md:text-3xl font-medium text-slate-900" id="dashTitle">Dashboard TK IT</h2>
+                    <h2 class="text-xl md:text-2xl font-medium text-slate-900" id="dashTitle">Dashboard TK IT</h2>
                     <p class="text-sm md:text-base text-slate-500">Tahun Ajaran <span id="dashTahun">...</span></p>
                     <div class="flex items-center flex-wrap gap-2 mt-1.5">
                         <span id="saveChip" class="save-chip hidden"></span>
@@ -600,18 +605,18 @@
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-2 md:flex md:gap-3">
-                    <button onclick="triggerPDF('semua')" class="bg-white/75 border border-white/85 text-slate-700 px-4 py-2 rounded-full text-sm font-medium shadow-sm hover:bg-white/95 hover:shadow flex items-center justify-center"><i data-feather="printer" class="w-4 h-4 mr-2"></i> Cetak Semua</button>
-                    <button onclick="triggerPDF('lanjut')" class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium shadow-sm hover:bg-primaryDark flex items-center justify-center"><i data-feather="award" class="w-4 h-4 mr-2"></i> Cetak Lanjut</button>
+                    <button onclick="triggerPDF('semua')" class="bg-white border border-slate-300 text-slate-700 px-4 py-2 rounded-xl text-sm font-medium hover:bg-slate-50 flex items-center justify-center"><i data-feather="printer" class="w-4 h-4 mr-2"></i> Cetak Semua</button>
+                    <button onclick="triggerPDF('lanjut')" class="bg-primary text-white px-4 py-2 rounded-xl text-sm font-medium hover:bg-primaryDark flex items-center justify-center"><i data-feather="award" class="w-4 h-4 mr-2"></i> Cetak Lanjut</button>
                 </div>
             </div>
 
             <!-- Metrik Cards -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8" id="metricCards"></div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6" id="metricCards"></div>
 
             <div class="glass-panel rounded-2xl overflow-hidden">
-                <div class="flex border-b border-slate-200/60 p-2">
-                    <button onclick="switchSubTab('awal')" id="tab_awal" class="sub-tab flex-1 py-2.5 md:py-3 text-xs md:text-sm font-medium rounded-xl transition-colors bg-indigo-50/85 text-primary">Data Tamu</button>
-                    <button onclick="switchSubTab('lanjut')" id="tab_lanjut" class="sub-tab flex-1 py-2.5 md:py-3 text-xs md:text-sm font-medium rounded-xl transition-colors text-slate-400 hover:text-slate-600">Data Lanjut<span class="hidden md:inline"> Mendaftar</span></button>
+                <div class="flex gap-6 border-b border-slate-200 px-4">
+                    <button onclick="switchSubTab('awal')" id="tab_awal" class="sub-tab flex-none px-1 py-3 text-sm font-medium transition-colors bg-indigo-50/85 text-primary">Data Tamu</button>
+                    <button onclick="switchSubTab('lanjut')" id="tab_lanjut" class="sub-tab flex-none px-1 py-3 text-sm font-medium transition-colors text-slate-400 hover:text-slate-600">Data Lanjut<span class="hidden md:inline"> Mendaftar</span></button>
                 </div>
                 <!-- Pencarian & Filter -->
                 <div class="px-4 pt-4">
@@ -854,7 +859,7 @@
 
 <script>
     // Kelas tombol sub-tab (aktif / tidak aktif)
-    const SUBTAB_BASE = 'sub-tab flex-1 py-2.5 md:py-3 text-xs md:text-sm font-medium rounded-xl transition-colors ';
+    const SUBTAB_BASE = 'sub-tab flex-none px-1 py-3 text-sm font-medium transition-colors ';
     const SUBTAB_ON = SUBTAB_BASE + 'bg-indigo-50/85 text-primary shadow-sm';
     const SUBTAB_OFF = SUBTAB_BASE + 'text-slate-400 hover:text-slate-600';
 
@@ -2122,7 +2127,7 @@
 
             metrics.innerHTML = `
                 <div class="glass-card p-4 rounded-2xl flex items-center">
-                    <div><p class="text-slate-400 text-xs font-medium">Total Tamu</p><h3 class="text-2xl font-medium text-slate-800">${dataUnit.length}</h3></div>
+                    <div><p class="text-slate-500 text-[13px]">Total Tamu</p><h3 class="text-[28px] leading-8 font-medium text-slate-900 mt-1">${dataUnit.length}</h3></div>
                 </div>
                 <div class="glass-card p-4 rounded-2xl flex items-center">
                     <div class="text-xs text-slate-500 space-y-1 font-medium">
@@ -2144,7 +2149,7 @@
             else if(currentUnit === 'SMP IT') subHeaderHtml = '<th class="py-4 px-6 font-medium whitespace-nowrap">Program</th>';
 
             thead.innerHTML = `
-                <tr class="text-slate-600 border-b border-slate-200/70 text-left text-[13px]">
+                <tr class="text-slate-500 border-b border-slate-200 text-left text-xs font-medium">
                     <th class="py-4 px-6 font-medium rounded-tl-xl whitespace-nowrap">Tanggal</th>
                     <th class="py-4 px-6 font-medium whitespace-nowrap">Nama Ortu</th>
                     <th class="py-4 px-6 font-medium min-w-[220px] max-w-[340px]">Alamat & No HP</th>
@@ -2299,7 +2304,7 @@
 
             metrics.innerHTML = `
                 <div class="glass-card p-4 rounded-2xl flex items-center">
-                    <div><p class="text-slate-400 text-xs font-medium">Siswa Lanjut (Mendaftar)</p><h3 class="text-2xl font-medium text-slate-800">${dataTampil.length}</h3></div>
+                    <div><p class="text-slate-500 text-[13px]">Siswa Lanjut (Mendaftar)</p><h3 class="text-[28px] leading-8 font-medium text-slate-900 mt-1">${dataTampil.length}</h3></div>
                 </div>
                 ${metricMetodeHtml}
                 ${metricProgramHtml}
@@ -2310,7 +2315,7 @@
             else if(currentUnit === 'SMP IT') subHeaderHtml = '<th class="py-4 px-6 font-medium whitespace-nowrap">Program</th>';
 
             thead.innerHTML = `
-                <tr class="text-slate-600 border-b border-slate-200/70 text-left text-[13px]">
+                <tr class="text-slate-500 border-b border-slate-200 text-left text-xs font-medium">
                     <th class="py-4 px-6 font-medium rounded-tl-xl whitespace-nowrap">NO. PENDAFTARAN</th>
                     <th class="py-4 px-6 font-medium whitespace-nowrap">Tanggal</th>
                     <th class="py-4 px-6 font-medium whitespace-nowrap">Nama Ortu</th>
