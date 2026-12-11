@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Buku Tamu PPDB SIT Al Madani</title>
+    <title>Sistem PPDB SIT Al Madani</title>
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <!-- GSAP + ScrollTrigger & Lenis Smooth Scroll -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -42,22 +42,25 @@
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: { sans: ['Poppins', 'sans-serif'] },
-                    colors: { primary: '#6366F1', primaryDark: '#4F46E5', surface: '#F8FAFC' }
+                    fontFamily: { sans: ['"IBM Plex Sans"', 'sans-serif'] },
+                    borderRadius: { xl: '10px', '2xl': '16px', '3xl': '16px' },
+                    colors: { primary: '#1F5F4A', primaryDark: '#174A3A', surface: '#FAFAF9',
+                        slate: {50: '#FAFAF9', 100: '#F2F2F0', 200: '#E4E4E0', 300: '#D0D0CB', 400: '#9A9A94', 500: '#6A6A66', 600: '#52524E', 700: '#3F3F3B', 800: '#2A2A27', 900: '#1C1C1A'},
+                        indigo: {50: '#EEF4F1', 100: '#DCE9E3', 200: '#BBD3C8', 300: '#8FB5A5', 400: '#5A8F7B', 500: '#2F7A60', 600: '#1F5F4A', 700: '#174A3A', 800: '#11382C', 900: '#0B2820'}, violet: {50: '#EEF4F1', 100: '#DCE9E3', 200: '#BBD3C8', 300: '#8FB5A5', 400: '#5A8F7B', 500: '#2F7A60', 600: '#1F5F4A', 700: '#174A3A', 800: '#11382C', 900: '#0B2820'}, purple: {50: '#EEF4F1', 100: '#DCE9E3', 200: '#BBD3C8', 300: '#8FB5A5', 400: '#5A8F7B', 500: '#2F7A60', 600: '#1F5F4A', 700: '#174A3A', 800: '#11382C', 900: '#0B2820'} }
                 }
             }
         }
     </script>
     <style>
         /* ===== Variabel tema ===== */
-        :root { --primary: #6366F1; --primary-dark: #4F46E5; --ink: #0F172A; --line: #E2E8F0; --bg: #F5F3FF; --ease-pro: cubic-bezier(0.22, 1, 0.36, 1); }
+        :root { --primary: #1F5F4A; --primary-dark: #174A3A; --ink: #1C1C1A; --line: #E4E4E0; --bg: #F5F5F3; --ease-pro: cubic-bezier(0.22, 1, 0.36, 1); }
 
         /* ===== Dasar & Latar Belakang Ambient ===== */
         html.lenis, html.lenis body { height: auto; }
         .lenis.lenis-smooth { scroll-behavior: auto !important; }
         .lenis.lenis-stopped { overflow: hidden; }
         body {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'IBM Plex Sans', sans-serif;
             background-color: var(--bg);
             color: var(--ink);
             -webkit-font-smoothing: antialiased;
@@ -103,7 +106,7 @@
             }
             #btnSubmit:not(:disabled):hover, #btnLogin:not(:disabled):hover, #btnSimpanSet:not(:disabled):hover, #btnSimpanEdit:not(:disabled):hover {
                 transform: translateY(-2px);
-                box-shadow: 0 14px 28px -8px rgba(99, 102, 241, 0.45);
+                box-shadow: 0 14px 28px -8px rgba(31, 95, 74, 0.45);
             }
             #btnSubmit:not(:disabled):hover::after, #btnLogin:not(:disabled):hover::after, #btnSimpanSet:not(:disabled):hover::after, #btnSimpanEdit:not(:disabled):hover::after {
                 transform: translateX(120%);
@@ -115,14 +118,14 @@
             /* Tombol sekunder, filter, & tombol mini */
             .flt-btn:not(:disabled):hover, .mini-btn:not(:disabled):hover, #btnPrevPage:not(:disabled):hover, #btnNextPage:not(:disabled):hover {
                 transform: translateY(-1.5px);
-                box-shadow: 0 8px 18px -6px rgba(99, 102, 241, 0.2);
+                box-shadow: 0 8px 18px -6px rgba(31, 95, 74, 0.2);
                 border-color: rgba(199, 210, 254, 0.95);
             }
             .mini-btn:not(:disabled):hover svg { transform: rotate(24deg) scale(1.08); }
             #btnFltReset:not(:disabled):hover svg { transform: rotate(-35deg); }
             .act-btns button:hover {
                 transform: translateY(-1.5px) scale(1.06);
-                box-shadow: 0 6px 14px -4px rgba(99, 102, 241, 0.22);
+                box-shadow: 0 6px 14px -4px rgba(31, 95, 74, 0.22);
             }
             .m-wa:hover {
                 transform: translateY(-1px) scale(1.04);
@@ -135,7 +138,7 @@
                 transform: translateX(4px);
                 color: var(--primary);
                 background: rgba(255, 255, 255, 0.85);
-                box-shadow: 0 6px 16px -6px rgba(99, 102, 241, 0.16);
+                box-shadow: 0 6px 16px -6px rgba(31, 95, 74, 0.16);
             }
             .nav-item:not(.active):hover svg {
                 transform: scale(1.12);
@@ -143,7 +146,7 @@
             }
             .nav-item.active:hover {
                 transform: translateY(-1px);
-                box-shadow: 0 12px 24px -8px rgba(99, 102, 241, 0.78);
+                box-shadow: 0 12px 24px -8px rgba(31, 95, 74, 0.78);
             }
             .sub-tab:hover {
                 transform: translateY(-1px);
@@ -165,7 +168,7 @@
                 transform: translateY(-3px);
                 background: rgba(255, 255, 255, 0.86);
                 border-color: rgba(199, 210, 254, 0.95);
-                box-shadow: 0 16px 32px -10px rgba(99, 102, 241, 0.18), inset 0 1px 0 rgba(255, 255, 255, 1);
+                box-shadow: 0 16px 32px -10px rgba(31, 95, 74, 0.18), inset 0 1px 0 rgba(255, 255, 255, 1);
             }
             .glass-card:hover > div:first-child {
                 transform: scale(1.06);
@@ -176,16 +179,16 @@
             }
             .mode-opt:hover {
                 transform: translateY(-2px);
-                border-color: #A5B4FC;
+                border-color: #8FB5A5;
                 background: rgba(255, 255, 255, 0.8);
-                box-shadow: 0 8px 18px -6px rgba(99, 102, 241, 0.16);
+                box-shadow: 0 8px 18px -6px rgba(31, 95, 74, 0.16);
             }
             .logo-unit {
                 transition: transform .3s var(--ease-pro), filter .3s var(--ease-pro);
             }
             .logo-unit:hover {
                 transform: translateY(-3px) scale(1.07);
-                filter: drop-shadow(0 8px 14px rgba(99, 102, 241, 0.28));
+                filter: drop-shadow(0 8px 14px rgba(31, 95, 74, 0.28));
             }
 
             /* Pilihan Radio di Formulir Publik */
@@ -196,7 +199,7 @@
                 transition: background-color .2s var(--ease-pro), border-color .2s var(--ease-pro), color .2s var(--ease-pro), transform .2s var(--ease-pro);
             }
             #ppdbForm label.cursor-pointer:hover {
-                background: rgba(238, 242, 255, 0.85);
+                background: rgba(236, 243, 240, 0.85);
                 border-color: rgba(199, 210, 254, 0.9);
                 color: var(--primary-dark);
                 transform: translateY(-1px);
@@ -207,14 +210,14 @@
                 transition: background-color .2s var(--ease-pro), box-shadow .2s var(--ease-pro);
             }
             #tableBody tr:hover {
-                background: rgba(238, 242, 255, 0.58) !important;
+                background: rgba(236, 243, 240, 0.58) !important;
                 box-shadow: inset 3px 0 0 var(--primary);
             }
             .sortable {
                 transition: color .2s var(--ease-pro), background-color .2s var(--ease-pro);
             }
             .sortable:hover {
-                background: rgba(238, 242, 255, 0.75);
+                background: rgba(236, 243, 240, 0.75);
             }
             .sortable:hover .sort-ar {
                 color: var(--primary);
@@ -236,32 +239,32 @@
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             border: 1px solid rgba(255, 255, 255, 0.85);
-            box-shadow: 0 12px 36px -8px rgba(99, 102, 241, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            box-shadow: 0 12px 36px -8px rgba(31, 95, 74, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9);
         }
         .glass-card {
             background: rgba(255, 255, 255, 0.68);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border: 1px solid rgba(255, 255, 255, 0.85);
-            box-shadow: 0 8px 24px -6px rgba(99, 102, 241, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            box-shadow: 0 8px 24px -6px rgba(31, 95, 74, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
         }
         .glass-sidebar {
             background: rgba(255, 255, 255, 0.75);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border-color: rgba(255, 255, 255, 0.85);
-            box-shadow: 4px 0 28px -8px rgba(99, 102, 241, 0.08);
+            box-shadow: 4px 0 28px -8px rgba(31, 95, 74, 0.08);
         }
         .glass-input {
-            background: rgba(248, 250, 252, 0.65) !important;
+            background: rgba(250, 250, 249, 0.65) !important;
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
-            border: 1px solid rgba(226, 232, 240, 0.85) !important;
+            border: 1px solid rgba(228, 228, 224, 0.85) !important;
             transition: background-color .15s, border-color .15s, box-shadow .15s;
         }
         .glass-input:focus {
             background: rgba(255, 255, 255, 0.92) !important;
-            border-color: rgba(99, 102, 241, 0.5) !important;
+            border-color: rgba(31, 95, 74, 0.5) !important;
         }
 
         /* Logo unit (TK/SD/SMP) di halaman tamu: tanpa lingkaran, proporsi asli, bayangan halus */
@@ -271,9 +274,9 @@
             inset: 0;
             z-index: 9999;
             background:
-                radial-gradient(circle at 12% 14%, rgba(99, 102, 241, 0.14), transparent 42%),
-                radial-gradient(circle at 88% 18%, rgba(139, 92, 246, 0.13), transparent 45%),
-                radial-gradient(circle at 50% 88%, rgba(99, 102, 241, 0.10), transparent 50%),
+                radial-gradient(circle at 12% 14%, rgba(31, 95, 74, 0.14), transparent 42%),
+                radial-gradient(circle at 88% 18%, rgba(31, 95, 74, 0.13), transparent 45%),
+                radial-gradient(circle at 50% 88%, rgba(31, 95, 74, 0.10), transparent 50%),
                 var(--bg);
             overflow-y: auto;
             overscroll-behavior-y: contain;
@@ -281,14 +284,14 @@
 
         /* ===== Navigasi ===== */
         .nav-item { transition: background-color .22s var(--ease-pro), color .22s var(--ease-pro), box-shadow .25s var(--ease-pro), transform .22s var(--ease-pro); }
-        .nav-item.active { background-color: var(--primary) !important; color: #fff !important; box-shadow: 0 8px 18px -8px rgba(99, 102, 241, .7); }
+        .nav-item.active { background-color: var(--primary) !important; color: #fff !important; box-shadow: 0 8px 18px -8px rgba(31, 95, 74, .7); }
 
         /* ===== Tabel data ===== */
         table thead th { white-space: nowrap; letter-spacing: .02em; }
         table tbody td { vertical-align: middle; }
-        .table-input { width: 100%; background: rgba(248, 250, 252, 0.72); backdrop-filter: blur(6px); border: 1px solid rgba(226, 232, 240, 0.85); border-radius: .6rem; padding: .5rem .7rem; font-size: .875rem; color: #1E293B; outline: none; transition: border-color .15s, box-shadow .15s, background-color .15s; }
-        .table-input:hover { border-color: #CBD5E1; background: rgba(255, 255, 255, 0.85); }
-        .table-input:focus { background: rgba(255, 255, 255, 0.96); border-color: var(--primary); box-shadow: 0 0 0 3px rgba(99, 102, 241, .18); }
+        .table-input { width: 100%; background: rgba(250, 250, 249, 0.72); backdrop-filter: blur(6px); border: 1px solid rgba(228, 228, 224, 0.85); border-radius: .6rem; padding: .5rem .7rem; font-size: .875rem; color: #2A2A27; outline: none; transition: border-color .15s, box-shadow .15s, background-color .15s; }
+        .table-input:hover { border-color: #D0D0CB; background: rgba(255, 255, 255, 0.85); }
+        .table-input:focus { background: rgba(255, 255, 255, 0.96); border-color: var(--primary); box-shadow: 0 0 0 3px rgba(31, 95, 74, .18); }
         select.table-input, input[type="date"].table-input { width: auto; min-width: 9.5rem; }
 
         .is-dup { border-color: #F59E0B; background: rgba(255, 251, 235, 0.85); }
@@ -296,10 +299,10 @@
         /* ===== Layout HP (di bawah 768px) ===== */
         #fltExtra { display: none; }
         #fltExtra.open { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .75rem; width: 100%; align-items: end; padding-top: .25rem; }
-        .flt-btn { flex: none; display: inline-flex; align-items: center; justify-content: center; height: 2.65rem; padding: 0 .9rem; background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.85); border-radius: .75rem; color: #475569; box-shadow: 0 2px 8px -2px rgba(99, 102, 241, 0.06); transition: background-color .15s, color .15s, border-color .15s, opacity .15s; }
+        .flt-btn { flex: none; display: inline-flex; align-items: center; justify-content: center; height: 2.65rem; padding: 0 .9rem; background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.85); border-radius: .75rem; color: #52524E; box-shadow: 0 2px 8px -2px rgba(31, 95, 74, 0.06); transition: background-color .15s, color .15s, border-color .15s, opacity .15s; }
         .flt-btn:hover { background: rgba(255, 255, 255, 0.92); }
         .flt-btn.icon { width: 2.65rem; padding: 0; }
-        .flt-btn.on { background: rgba(238, 242, 255, 0.88); border-color: #C7D2FE; color: var(--primary); }
+        .flt-btn.on { background: rgba(236, 243, 240, 0.88); border-color: #BBD3C8; color: var(--primary); }
         .flt-btn.dim { opacity: .45; }
         .flt-btn svg { width: 18px; height: 18px; }
         @media (max-width: 767px) {
@@ -312,22 +315,22 @@
         }
 
         /* Kartu data (HP) */
-        .m-card { background: rgba(255, 255, 255, 0.74); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.88); border-radius: 16px; padding: .95rem; box-shadow: 0 6px 20px -6px rgba(99, 102, 241, .09), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
+        .m-card { background: rgba(255, 255, 255, 0.74); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.88); border-radius: 16px; padding: .95rem; box-shadow: 0 6px 20px -6px rgba(31, 95, 74, .09), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
         .m-head { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; }
         .m-title { font-weight: 600; font-size: .95rem; line-height: 1.35; color: var(--ink); word-break: break-word; }
-        .m-date { font-size: .72rem; color: #64748B; background: rgba(241, 245, 249, 0.8); padding: .2rem .55rem; border-radius: 999px; white-space: nowrap; }
-        .m-line { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; font-size: .82rem; color: #475569; }
+        .m-date { font-size: .72rem; color: #6A6A66; background: rgba(242, 242, 240, 0.8); padding: .2rem .55rem; border-radius: 999px; white-space: nowrap; }
+        .m-line { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; font-size: .82rem; color: #52524E; }
         .m-tel { color: var(--primary-dark); font-weight: 500; text-decoration: none; }
-        .m-ic { width: 14px; height: 14px; flex: none; color: #94A3B8; }
-        .m-addr { margin-top: .4rem; font-size: .8rem; line-height: 1.5; color: #64748B; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .m-ic { width: 14px; height: 14px; flex: none; color: #9A9A94; }
+        .m-addr { margin-top: .4rem; font-size: .8rem; line-height: 1.5; color: #6A6A66; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
         .m-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .65rem; }
-        .m-chip { font-size: .7rem; font-weight: 600; padding: .22rem .65rem; border-radius: 999px; background: rgba(238, 242, 255, 0.85); color: var(--primary-dark); }
-        .m-chip.alt { background: rgba(241, 245, 249, 0.85); color: #475569; }
-        .m-foot { display: flex; align-items: center; gap: .5rem; margin-top: .85rem; padding-top: .8rem; border-top: 1px dashed rgba(226, 232, 240, 0.9); }
+        .m-chip { font-size: .7rem; font-weight: 600; padding: .22rem .65rem; border-radius: 999px; background: rgba(236, 243, 240, 0.85); color: var(--primary-dark); }
+        .m-chip.alt { background: rgba(242, 242, 240, 0.85); color: #52524E; }
+        .m-foot { display: flex; align-items: center; gap: .5rem; margin-top: .85rem; padding-top: .8rem; border-top: 1px dashed rgba(228, 228, 224, 0.9); }
         .m-foot select { flex: 1 1 auto; }
         .m-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; margin-top: .75rem; }
         .m-grid.one { grid-template-columns: 1fr; }
-        .m-field label { display: block; margin-bottom: .25rem; font-size: .66rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: #94A3B8; }
+        .m-field label { display: block; margin-bottom: .25rem; font-size: .66rem; font-weight: 600; text-transform:; letter-spacing: .04em; color: #9A9A94; }
         .m-card input.table-input, .m-card select.table-input { width: 100% !important; min-width: 0; }
         .m-st-lanjut { background: rgba(236, 253, 245, 0.88) !important; color: #047857 !important; border-color: #A7F3D0 !important; }
         .m-st-tidak { background: rgba(255, 241, 242, 0.88) !important; color: #BE123C !important; border-color: #FECDD3 !important; }
@@ -337,11 +340,11 @@
         .toast.show { opacity: 1; transform: none; }
         .toast-info { background: rgba(51, 65, 85, 0.92); } .toast-success { background: rgba(5, 150, 105, 0.92); } .toast-error { background: rgba(225, 29, 72, 0.92); }
         .save-chip { font-size: .72rem; font-weight: 600; padding: .2rem .65rem; border-radius: 999px; backdrop-filter: blur(8px); }
-        .save-chip.busy { background: rgba(238, 242, 255, 0.85); color: var(--primary-dark); }
+        .save-chip.busy { background: rgba(236, 243, 240, 0.85); color: var(--primary-dark); }
         .save-chip.ok { background: rgba(236, 253, 245, 0.85); color: #047857; }
         .save-chip.err { background: rgba(255, 241, 242, 0.85); color: #BE123C; }
-        .mini-btn { width: 2rem; height: 2rem; display: inline-flex; align-items: center; justify-content: center; border-radius: .6rem; color: #64748B; background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.85); }
-        .mini-btn:hover { color: var(--primary); border-color: #C7D2FE; background: rgba(255, 255, 255, 0.95); }
+        .mini-btn { width: 2rem; height: 2rem; display: inline-flex; align-items: center; justify-content: center; border-radius: .6rem; color: #6A6A66; background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.85); }
+        .mini-btn:hover { color: var(--primary); border-color: #BBD3C8; background: rgba(255, 255, 255, 0.95); }
         .mini-btn svg { width: 15px; height: 15px; }
         .mini-btn.spin svg { animation: miniSpin 1s linear infinite; }
         @keyframes miniSpin { to { transform: rotate(360deg); } }
@@ -352,10 +355,10 @@
         .f-invalid { box-shadow: 0 0 0 2px #FDA4AF !important; }
 
         /* ===== Tabel: header menempel, urut kolom, kepadatan, aksi saat disorot ===== */
-        #tableHead th { position: sticky; top: 0; z-index: 2; background: rgba(248, 250, 252, 0.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: inset 0 -1px 0 rgba(226, 232, 240, 0.85); }
+        #tableHead th { position: sticky; top: 0; z-index: 2; background: rgba(250, 250, 249, 0.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: inset 0 -1px 0 rgba(228, 228, 224, 0.85); }
         .sortable { cursor: pointer; user-select: none; }
         .sortable:hover { color: var(--primary); }
-        .sort-ar { margin-left: .35rem; font-size: .68rem; color: #CBD5E1; }
+        .sort-ar { margin-left: .35rem; font-size: .68rem; color: #D0D0CB; }
         .sort-ar.on { color: var(--primary); }
         #dataTable.dense tbody td { padding-top: .45rem; padding-bottom: .45rem; }
         #dataTable.dense .table-input { padding: .3rem .55rem; }
@@ -371,6 +374,7 @@
             #sideBar.collapsed h2, #sideBar.collapsed span[class*="md:inline"] { display: none; }
             #sideBar.collapsed .nav-item { font-size: 0; justify-content: center; }
             #sideBar.collapsed .nav-item svg { margin: 0; }
+            #sideBar.collapsed .sb-head { flex-direction: column; gap: .5rem; }
             #sideBar.collapsed #btnSide svg { transform: rotate(180deg); margin: 0 auto; }
             #sideBar.collapsed button { justify-content: center; }
         }
@@ -387,24 +391,50 @@
         .m-swipe.open .m-card { transform: translateX(-128px); }
         .m-wa { flex: none; display: inline-flex; align-items: center; gap: .3rem; padding: .18rem .6rem .18rem .45rem; border-radius: 999px; background: rgba(220, 252, 231, 0.85); color: #15803D; font-size: .72rem; font-weight: 600; text-decoration: none; }
         .m-wa svg { width: 13px; height: 13px; }
-        .m-load { display: block; width: 100%; padding: .85rem; border-radius: .9rem; background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(10px); border: 1px dashed #C7D2FE; color: var(--primary-dark); font-weight: 600; font-size: .85rem; }
+        .m-load { display: block; width: 100%; padding: .85rem; border-radius: .9rem; background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(10px); border: 1px dashed #BBD3C8; color: var(--primary-dark); font-weight: 600; font-size: .85rem; }
         .ptr { position: fixed; top: 0; left: 50%; margin-left: -18px; width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(10px); box-shadow: 0 4px 14px rgba(15, 23, 42, .18); display: flex; align-items: center; justify-content: center; color: var(--primary); z-index: 60; transform: translateY(-60px); opacity: 0; pointer-events: none; transition: transform .2s, opacity .2s; }
         .ptr.pulling { opacity: 1; transition: none; }
         .ptr svg { width: 18px; height: 18px; }
         .ptr.loading svg { animation: miniSpin 1s linear infinite; }
         @media (max-width: 767px) {
             #editModal > div, #toolModal > div { animation: sheetUp .25s ease-out; }
-            #editModal > div::before, #toolModal > div::before { content: ''; display: block; width: 2.5rem; height: 4px; border-radius: 2px; background: #CBD5E1; margin: .6rem auto 0; }
+            #editModal > div::before, #toolModal > div::before { content: ''; display: block; width: 2.5rem; height: 4px; border-radius: 2px; background: #D0D0CB; margin: .6rem auto 0; }
         }
         @keyframes sheetUp { from { transform: translateY(100%); } to { transform: none; } }
 
         /* ===== Halaman Pengaturan ===== */
-        .set-label { display: block; font-size: .85rem; font-weight: 600; color: #1E293B; margin-bottom: .25rem; }
-        .set-input { width: 100%; background: rgba(248, 250, 252, 0.72); backdrop-filter: blur(8px); border: 1px solid rgba(226, 232, 240, 0.85); border-radius: .6rem; padding: .55rem .75rem; font-size: .875rem; color: #1E293B; outline: none; transition: border-color .15s, box-shadow .15s, background-color .15s; }
-        .set-input:hover { border-color: #CBD5E1; background: rgba(255, 255, 255, 0.85); }
-        .set-input:focus { background: rgba(255, 255, 255, 0.96); border-color: var(--primary); box-shadow: 0 0 0 3px rgba(99, 102, 241, .18); }
-        .set-card { background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.85); border-radius: 1rem; box-shadow: 0 8px 26px -6px rgba(99, 102, 241, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9); transition: border-color .15s, box-shadow .15s; }
-        .set-card:focus-within { border-color: #C7D2FE; box-shadow: 0 8px 24px -6px rgba(99, 102, 241, .22); }
+        .set-label { display: block; font-size: .85rem; font-weight: 600; color: #2A2A27; margin-bottom: .25rem; }
+        .set-input { width: 100%; background: rgba(250, 250, 249, 0.72); backdrop-filter: blur(8px); border: 1px solid rgba(228, 228, 224, 0.85); border-radius: .6rem; padding: .55rem .75rem; font-size: .875rem; color: #2A2A27; outline: none; transition: border-color .15s, box-shadow .15s, background-color .15s; }
+        .set-input:hover { border-color: #D0D0CB; background: rgba(255, 255, 255, 0.85); }
+        .set-input:focus { background: rgba(255, 255, 255, 0.96); border-color: var(--primary); box-shadow: 0 0 0 3px rgba(31, 95, 74, .18); }
+        .set-card { background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.85); border-radius: 1rem; box-shadow: 0 8px 26px -6px rgba(31, 95, 74, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9); transition: border-color .15s, box-shadow .15s; }
+        .set-card:focus-within { border-color: #BBD3C8; box-shadow: 0 8px 24px -6px rgba(31, 95, 74, .22); }
+            /* ===== Tampilan baru: permukaan solid, satu aksen, tanpa kilau ===== */
+        body { font-variant-numeric: tabular-nums; }
+        b, strong, th { font-weight: 500; }
+        .blogger-wrapper { background: var(--bg); }
+        .glass-panel, .glass-card, .m-card { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; border: 1px solid var(--line); box-shadow: none; }
+        .glass-sidebar { background: #FAFAF9; -webkit-backdrop-filter: none; backdrop-filter: none; border-color: var(--line); box-shadow: none; }
+        .glass-input, .table-input { background: #fff !important; -webkit-backdrop-filter: none; backdrop-filter: none; border: 1px solid #D0D0CB !important; }
+        .glass-input:focus, .table-input:focus { border-color: var(--primary) !important; box-shadow: 0 0 0 3px rgba(31, 95, 74, .15); }
+        #tableHead th { background: #FAFAF9; -webkit-backdrop-filter: none; backdrop-filter: none; }
+        table thead th { letter-spacing: 0; }
+        .m-field label { text-transform: none; letter-spacing: 0; font-size: .75rem; font-weight: 500; color: #6A6A66; }
+        .m-title, .m-chip, .save-chip { font-weight: 500; }
+        .logo-unit { filter: none; }
+        .nav-item.active { background-color: #E9E9E6 !important; color: var(--ink) !important; box-shadow: inset 0 0 0 1px #DADAD5; }
+        #btnSubmit::after, #btnLogin::after, #btnSimpanSet::after, #btnSimpanEdit::after { display: none; }
+        @media (hover: hover) {
+            #btnSubmit:not(:disabled):hover, #btnLogin:not(:disabled):hover, #btnSimpanSet:not(:disabled):hover, #btnSimpanEdit:not(:disabled):hover,
+            .flt-btn:not(:disabled):hover, .mini-btn:not(:disabled):hover, #btnPrevPage:not(:disabled):hover, #btnNextPage:not(:disabled):hover,
+            .act-btns button:hover, .m-wa:hover, .nav-item:not(.active):hover, .nav-item.active:hover, .sub-tab:hover, #prevJTabs button:hover,
+            .glass-card:hover, .mode-opt:hover, .logo-unit:hover, #ppdbForm label.cursor-pointer:hover { transform: none; box-shadow: none; filter: none; }
+            .glass-card:hover { background: #fff; border-color: var(--line); }
+            .glass-card:hover > div:first-child, #btnSubmit:not(:disabled):hover svg, .mini-btn:not(:disabled):hover svg, #btnFltReset:not(:disabled):hover svg, .nav-item:not(.active):hover svg { transform: none; }
+            .nav-item:not(.active):hover { background: #EFEFEC; }
+            #tableBody tr:hover { background: #F7F7F5 !important; box-shadow: none; }
+            .sortable:hover { background: none; }
+        }
     </style>
 </head>
 <body>
@@ -414,10 +444,10 @@
     
     <!-- 1. VIEW: FORMULIR PUBLIK -->
     <div id="viewForm" class="min-h-screen py-10 px-4 flex justify-center items-start">
-        <div class="glass-panel w-full max-w-3xl rounded-[32px] p-8">
+        <div class="glass-panel w-full max-w-3xl rounded-2xl p-8">
             <div class="flex flex-col md:flex-row justify-between items-center mb-8 border-b border-slate-200/60 pb-6">
                 <div class="mb-4 md:mb-0 text-center md:text-left">
-                    <h1 class="text-2xl font-bold text-slate-900">Buku Tamu Survei PPDB</h1>
+                    <h1 class="text-2xl font-medium text-slate-900">Buku Tamu Survei PPDB</h1>
                     <p class="text-slate-500 text-sm">SIT Al Madani Kuningan - Jawa Barat</p>
                 </div>
                 <div class="flex space-x-3">
@@ -487,7 +517,7 @@
 
                 <p class="f-err -mt-3" id="err_jenjang"></p>
 
-                <div id="wrap_kelompok" class="hidden bg-sky-50/75 backdrop-blur-sm border border-sky-100/80 p-4 rounded-xl">
+                <div id="wrap_kelompok" class="hidden bg-sky-50/75 border border-sky-100/80 p-4 rounded-xl">
                     <label class="block text-sm font-medium text-slate-700 mb-2">Pilih Kelompok (TK)</label>
                     <div class="flex space-x-4">
                         <label class="flex items-center space-x-2 cursor-pointer"><input type="radio" name="f_sub" value="Kelompok A" class="text-primary"> <span>Kelompok A</span></label>
@@ -495,7 +525,7 @@
                     </div>
                 </div>
 
-                <div id="wrap_program" class="hidden bg-indigo-50/75 backdrop-blur-sm border border-indigo-100/80 p-4 rounded-xl">
+                <div id="wrap_program" class="hidden bg-indigo-50/75 border border-indigo-100/80 p-4 rounded-xl">
                     <label class="block text-sm font-medium text-slate-700 mb-2">Pilih Program (SMP)</label>
                     <div class="flex space-x-4">
                         <label class="flex items-center space-x-2 cursor-pointer"><input type="radio" name="f_sub" value="Reguler" class="text-primary"> <span>Reguler</span></label>
@@ -505,16 +535,16 @@
 
                 <p class="f-err" id="err_sub"></p>
                 <div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>Website <input type="text" id="f_website" name="website" tabindex="-1" autocomplete="off"></label></div>
-                <button type="submit" id="btnSubmit" class="w-full bg-primary hover:bg-primaryDark text-white font-semibold py-4 rounded-2xl shadow-lg shadow-indigo-200 transition-all mt-6 flex justify-center items-center">
+                <button type="submit" id="btnSubmit" class="w-full bg-primary hover:bg-primaryDark text-white font-medium py-4 rounded-2xl shadow-lg transition-colors mt-6 flex justify-center items-center">
                     <i data-feather="send" class="w-5 h-5 mr-2"></i> Kirim Buku Tamu
                 </button>
             </form>
             <div id="formSuccess" class="hidden text-center py-10 px-2">
                 <div class="mx-auto w-20 h-20 rounded-full bg-emerald-100/85 text-emerald-600 flex items-center justify-center mb-5"><i data-feather="check-circle" class="w-10 h-10"></i></div>
-                <h2 class="text-2xl font-bold text-slate-900 mb-2">Terima kasih!</h2>
+                <h2 class="text-2xl font-medium text-slate-900 mb-2">Terima kasih</h2>
                 <p class="text-slate-500 text-sm mb-5">Data kunjungan Anda sudah kami terima.<br>Selamat datang di SIT Al Madani Kuningan.</p>
-                <div id="successSummary" class="inline-block bg-white/70 backdrop-blur-sm border border-white/85 text-slate-600 text-sm rounded-xl px-5 py-3 mb-6"></div>
-                <div><button type="button" onclick="showFormAgain()" class="px-6 py-3 text-sm font-semibold bg-primary text-white rounded-xl hover:bg-primaryDark shadow-lg shadow-indigo-200">Isi Formulir Lagi</button></div>
+                <div id="successSummary" class="inline-block bg-white/70 border border-white/85 text-slate-600 text-sm rounded-xl px-5 py-3 mb-6"></div>
+                <div><button type="button" onclick="showFormAgain()" class="px-6 py-3 text-sm font-medium bg-primary text-white rounded-xl hover:bg-primaryDark shadow-lg">Isi Formulir Lagi</button></div>
             </div>
             <div class="mt-8 text-center">
                 <button onclick="switchView('login')" class="text-xs text-slate-400 hover:text-primary">Login Admin</button>
@@ -524,13 +554,13 @@
 
     <!-- 2. VIEW: LOGIN ADMIN -->
     <div id="viewLogin" class="hidden min-h-screen flex items-center justify-center p-4">
-        <div class="glass-panel w-full max-w-sm rounded-[32px] p-8 text-center">
+        <div class="glass-panel w-full max-w-sm rounded-2xl p-8 text-center">
             <div class="bg-indigo-100/85 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-primary"><i data-feather="lock" class="w-8 h-8"></i></div>
-            <h2 class="text-2xl font-bold text-slate-900 mb-6">Admin PPDB</h2>
+            <h2 class="text-2xl font-medium text-slate-900 mb-6">Admin PPDB</h2>
             <form onsubmit="doLogin(event)" class="space-y-4 text-left">
                 <input type="text" id="l_user" placeholder="Username" class="w-full glass-input rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-primary" required>
                 <input type="password" id="l_pass" placeholder="Password" class="w-full glass-input rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-primary" required>
-                <button type="submit" id="btnLogin" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 rounded-xl transition-all shadow-lg shadow-slate-900/15">Masuk</button>
+                <button type="submit" id="btnLogin" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-medium py-3 rounded-xl transition-colors shadow-lg shadow-slate-900/15">Masuk</button>
             </form>
             <button onclick="switchView('form')" class="mt-4 text-sm text-primary">Kembali ke Form</button>
         </div>
@@ -539,19 +569,21 @@
     <!-- 3. VIEW: DASHBOARD ADMIN -->
     <div id="viewAdmin" class="hidden min-h-screen md:h-screen md:overflow-hidden flex flex-col md:flex-row">
         <div id="sideBar" class="w-full md:w-64 glass-sidebar md:h-screen md:overflow-y-auto border-r border-white/80 flex flex-row md:flex-col items-center md:items-stretch justify-between md:justify-start px-4 py-3 md:p-6 md:rounded-r-[32px] sticky top-0 md:relative z-20 md:z-10">
-            <div class="flex items-center space-x-3 md:mb-10">
-                <div class="bg-primary text-white p-2 rounded-xl shadow-md shadow-indigo-200"><i data-feather="grid"></i></div>
-                <h2 class="font-bold text-base md:text-lg text-slate-900 leading-tight">Admin<br class="hidden md:block"> PPDB</h2>
+            <div class="sb-head flex items-center justify-between md:mb-10">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-primary text-white p-2 rounded-xl shadow-md"><i data-feather="grid"></i></div>
+                    <h2 class="font-medium text-base md:text-lg text-slate-900 leading-tight">Admin<br class="hidden md:block"> PPDB</h2>
+                </div>
+                <button type="button" onclick="toggleSidebar()" id="btnSide" title="Ciutkan menu" aria-label="Ciutkan menu" class="hidden md:flex items-center justify-center p-1.5 rounded-lg text-slate-400 hover:text-primary hover:bg-white/60 transition-colors"><i data-feather="chevrons-left" class="w-4 h-4"></i></button>
             </div>
-            <nav class="fixed md:static bottom-0 inset-x-0 z-30 flex md:block justify-around gap-1 md:gap-0 bg-white/85 backdrop-blur-xl md:bg-transparent md:backdrop-blur-none border-t md:border-0 border-white/80 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:p-0 md:space-y-2 md:flex-1 shadow-[0_-4px_20px_rgba(99,102,241,0.08)] md:shadow-none">
-                <a href="#" onclick="switchUnit('TK IT')" id="nav_TK IT" class="nav-item flex flex-col md:flex-row flex-1 md:flex-none items-center justify-center md:justify-start p-2 md:p-3 rounded-xl text-[11px] md:text-base text-slate-500 hover:bg-white/60 transition-all font-medium"><i data-feather="smile" class="w-5 h-5 mr-0 md:mr-3 mb-0.5 md:mb-0"></i> TK IT</a>
-                <a href="#" onclick="switchUnit('SD IT')" id="nav_SD IT" class="nav-item flex flex-col md:flex-row flex-1 md:flex-none items-center justify-center md:justify-start p-2 md:p-3 rounded-xl text-[11px] md:text-base text-slate-500 hover:bg-white/60 transition-all font-medium"><i data-feather="book-open" class="w-5 h-5 mr-0 md:mr-3 mb-0.5 md:mb-0"></i> SD IT</a>
-                <a href="#" onclick="switchUnit('SMP IT')" id="nav_SMP IT" class="nav-item flex flex-col md:flex-row flex-1 md:flex-none items-center justify-center md:justify-start p-2 md:p-3 rounded-xl text-[11px] md:text-base text-slate-500 hover:bg-white/60 transition-all font-medium"><i data-feather="monitor" class="w-5 h-5 mr-0 md:mr-3 mb-0.5 md:mb-0"></i> SMP IT</a>
+            <nav class="fixed md:static bottom-0 inset-x-0 z-30 flex md:block justify-around gap-1 md:gap-0 bg-white/85 md:bg-transparent md:backdrop-blur-none border-t md:border-0 border-white/80 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:p-0 md:space-y-2 md:flex-1 shadow-[0_-4px_20px_rgba(99,102,241,0.08)] md:shadow-none">
+                <a href="#" onclick="switchUnit('TK IT')" id="nav_TK IT" class="nav-item flex flex-col md:flex-row flex-1 md:flex-none items-center justify-center md:justify-start p-2 md:p-3 rounded-xl text-[11px] md:text-base text-slate-500 hover:bg-white/60 transition-colors font-medium"><i data-feather="smile" class="w-5 h-5 mr-0 md:mr-3 mb-0.5 md:mb-0"></i> TK IT</a>
+                <a href="#" onclick="switchUnit('SD IT')" id="nav_SD IT" class="nav-item flex flex-col md:flex-row flex-1 md:flex-none items-center justify-center md:justify-start p-2 md:p-3 rounded-xl text-[11px] md:text-base text-slate-500 hover:bg-white/60 transition-colors font-medium"><i data-feather="book-open" class="w-5 h-5 mr-0 md:mr-3 mb-0.5 md:mb-0"></i> SD IT</a>
+                <a href="#" onclick="switchUnit('SMP IT')" id="nav_SMP IT" class="nav-item flex flex-col md:flex-row flex-1 md:flex-none items-center justify-center md:justify-start p-2 md:p-3 rounded-xl text-[11px] md:text-base text-slate-500 hover:bg-white/60 transition-colors font-medium"><i data-feather="monitor" class="w-5 h-5 mr-0 md:mr-3 mb-0.5 md:mb-0"></i> SMP IT</a>
             </nav>
             <div class="flex md:block gap-1 md:border-t border-slate-200/60 md:pt-4 md:mt-4">
-                <button onclick="openSettings()" title="Pengaturan" aria-label="Pengaturan" class="md:w-full text-left flex items-center p-2.5 md:p-3 text-sm text-slate-500 hover:text-primary transition-all"><i data-feather="settings" class="w-5 h-5 md:w-4 md:h-4 md:mr-2"></i><span class="hidden md:inline">Pengaturan</span></button>
-                <button onclick="switchView('login')" title="Logout" aria-label="Logout" class="md:w-full text-left flex items-center p-2.5 md:p-3 text-sm text-red-500 hover:bg-red-50/75 rounded-xl transition-all"><i data-feather="log-out" class="w-5 h-5 md:w-4 md:h-4 md:mr-2"></i><span class="hidden md:inline">Logout</span></button>
-                <button type="button" onclick="toggleSidebar()" id="btnSide" title="Ciutkan menu" aria-label="Ciutkan menu" class="hidden md:flex md:w-full items-center justify-center p-3 text-sm text-slate-400 hover:text-primary transition-all"><i data-feather="chevrons-left" class="w-4 h-4"></i></button>
+                <button onclick="openSettings()" title="Pengaturan" aria-label="Pengaturan" class="md:w-full text-left flex items-center p-2.5 md:p-3 text-sm text-slate-500 hover:text-primary transition-colors"><i data-feather="settings" class="w-5 h-5 md:w-4 md:h-4 md:mr-2"></i><span class="hidden md:inline">Pengaturan</span></button>
+                <button onclick="switchView('login')" title="Logout" aria-label="Logout" class="md:w-full text-left flex items-center p-2.5 md:p-3 text-sm text-red-500 hover:bg-red-50/75 rounded-xl transition-colors"><i data-feather="log-out" class="w-5 h-5 md:w-4 md:h-4 md:mr-2"></i><span class="hidden md:inline">Logout</span></button>
             </div>
         </div>
 
@@ -559,7 +591,7 @@
           <div id="adminContent">
             <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-3 mb-4 md:mb-8">
                 <div>
-                    <h2 class="text-xl md:text-3xl font-bold text-slate-900" id="dashTitle">Dashboard TK IT</h2>
+                    <h2 class="text-xl md:text-3xl font-medium text-slate-900" id="dashTitle">Dashboard TK IT</h2>
                     <p class="text-sm md:text-base text-slate-500">Tahun Ajaran <span id="dashTahun">...</span></p>
                     <div class="flex items-center flex-wrap gap-2 mt-1.5">
                         <span id="saveChip" class="save-chip hidden"></span>
@@ -568,18 +600,18 @@
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-2 md:flex md:gap-3">
-                    <button onclick="triggerPDF('semua')" class="bg-white/75 backdrop-blur-md border border-white/85 text-slate-700 px-4 py-2 rounded-full text-sm font-medium shadow-sm hover:bg-white/95 hover:shadow flex items-center justify-center"><i data-feather="printer" class="w-4 h-4 mr-2"></i> Cetak Semua</button>
-                    <button onclick="triggerPDF('lanjut')" class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium shadow-sm shadow-indigo-200 hover:bg-primaryDark flex items-center justify-center"><i data-feather="award" class="w-4 h-4 mr-2"></i> Cetak Lanjut</button>
+                    <button onclick="triggerPDF('semua')" class="bg-white/75 border border-white/85 text-slate-700 px-4 py-2 rounded-full text-sm font-medium shadow-sm hover:bg-white/95 hover:shadow flex items-center justify-center"><i data-feather="printer" class="w-4 h-4 mr-2"></i> Cetak Semua</button>
+                    <button onclick="triggerPDF('lanjut')" class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium shadow-sm hover:bg-primaryDark flex items-center justify-center"><i data-feather="award" class="w-4 h-4 mr-2"></i> Cetak Lanjut</button>
                 </div>
             </div>
 
             <!-- Metrik Cards -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8" id="metricCards"></div>
 
-            <div class="glass-panel rounded-[24px] overflow-hidden">
+            <div class="glass-panel rounded-2xl overflow-hidden">
                 <div class="flex border-b border-slate-200/60 p-2">
-                    <button onclick="switchSubTab('awal')" id="tab_awal" class="sub-tab flex-1 py-2.5 md:py-3 text-xs md:text-sm font-semibold rounded-xl transition-all bg-indigo-50/85 text-primary">Data Tamu</button>
-                    <button onclick="switchSubTab('lanjut')" id="tab_lanjut" class="sub-tab flex-1 py-2.5 md:py-3 text-xs md:text-sm font-semibold rounded-xl transition-all text-slate-400 hover:text-slate-600">Data Lanjut<span class="hidden md:inline"> Mendaftar</span></button>
+                    <button onclick="switchSubTab('awal')" id="tab_awal" class="sub-tab flex-1 py-2.5 md:py-3 text-xs md:text-sm font-medium rounded-xl transition-colors bg-indigo-50/85 text-primary">Data Tamu</button>
+                    <button onclick="switchSubTab('lanjut')" id="tab_lanjut" class="sub-tab flex-1 py-2.5 md:py-3 text-xs md:text-sm font-medium rounded-xl transition-colors text-slate-400 hover:text-slate-600">Data Lanjut<span class="hidden md:inline"> Mendaftar</span></button>
                 </div>
                 <!-- Pencarian & Filter -->
                 <div class="px-4 pt-4">
@@ -588,7 +620,7 @@
                             <i data-feather="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
                             <input type="text" id="flt_q" aria-label="Cari data" oninput="onFilterInput()" placeholder="Nama ortu, nama siswa, alamat, atau no. HP..." class="set-input" style="padding-left:2.25rem">
                         </div>
-                        <button type="button" id="btnFltToggle" onclick="toggleFilter()" aria-expanded="false" aria-controls="fltExtra" title="Filter" class="flt-btn"><i data-feather="filter"></i><span class="hidden md:inline ml-2 text-sm font-medium">Filter</span><span id="fltBadge" class="hidden ml-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-white text-[10px] leading-[18px] text-center font-semibold"></span></button>
+                        <button type="button" id="btnFltToggle" onclick="toggleFilter()" aria-expanded="false" aria-controls="fltExtra" title="Filter" class="flt-btn"><i data-feather="filter"></i><span class="hidden md:inline ml-2 text-sm font-medium">Filter</span><span id="fltBadge" class="hidden ml-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-white text-[11px] leading-[18px] text-center font-medium"></span></button>
                         <button type="button" id="btnFltReset" onclick="resetFilter()" title="Reset filter" aria-label="Reset filter" class="flt-btn icon"><i data-feather="rotate-ccw"></i></button>
                         <button type="button" onclick="openTrash()" title="Tempat Sampah" aria-label="Tempat Sampah" class="flt-btn icon"><i data-feather="trash-2"></i></button>
                         <button type="button" id="btnDense" onclick="toggleDense()" title="Kepadatan baris" aria-label="Kepadatan baris" class="flt-btn icon hidden md:inline-flex"><i data-feather="align-justify"></i></button>
@@ -618,10 +650,10 @@
                 
                 <!-- Pagination Controls -->
                 <div class="hidden md:flex justify-between items-center p-4 border-t border-slate-200/60">
-                    <button onclick="changePage(-1)" id="btnPrevPage" class="px-4 py-2 text-sm bg-white/75 backdrop-blur-sm border border-white/85 rounded-lg text-slate-600 hover:bg-white disabled:opacity-50">Sebelumnya</button>
+                    <button onclick="changePage(-1)" id="btnPrevPage" class="px-4 py-2 text-sm bg-white/75 border border-white/85 rounded-lg text-slate-600 hover:bg-white disabled:opacity-50">Sebelumnya</button>
                     <div class="flex items-center gap-3"><span id="pageIndicator" class="text-sm text-slate-500 font-medium">Halaman 1 / 1</span>
                         <select id="pageSize" onchange="setPageSize(this.value)" aria-label="Jumlah baris per halaman" class="set-input" style="width:auto;padding:.3rem .6rem;font-size:.75rem"><option value="10">10 / halaman</option><option value="25">25 / halaman</option><option value="50">50 / halaman</option><option value="100">100 / halaman</option></select></div>
-                    <button onclick="changePage(1)" id="btnNextPage" class="px-4 py-2 text-sm bg-white/75 backdrop-blur-sm border border-white/85 rounded-lg text-slate-600 hover:bg-white disabled:opacity-50">Selanjutnya</button>
+                    <button onclick="changePage(1)" id="btnNextPage" class="px-4 py-2 text-sm bg-white/75 border border-white/85 rounded-lg text-slate-600 hover:bg-white disabled:opacity-50">Selanjutnya</button>
                 </div>
             </div>
           </div>
@@ -633,15 +665,15 @@
       <div class="max-w-6xl mx-auto">
         <div class="flex flex-col md:flex-row md:items-start justify-between gap-3 mb-6">
           <div>
-            <h2 class="text-2xl md:text-3xl font-bold text-slate-900 flex items-center"><i data-feather="settings" class="w-7 h-7 mr-3 text-primary"></i> Pengaturan Sistem PPDB</h2>
+            <h2 class="text-2xl md:text-3xl font-medium text-slate-900 flex items-center"><i data-feather="settings" class="w-7 h-7 mr-3 text-primary"></i> Pengaturan Sistem PPDB</h2>
             <p class="text-slate-500 text-sm mt-1">Kelola identitas sekolah, tahun ajaran, logo, dan kop surat resmi.</p>
           </div>
-          <button onclick="closeSettings()" class="self-start px-4 py-2 text-sm font-medium bg-white/75 backdrop-blur-md border border-white/85 text-slate-600 rounded-lg hover:bg-white flex items-center shadow-sm"><i data-feather="arrow-left" class="w-4 h-4 mr-2"></i> Kembali ke Dashboard</button>
+          <button onclick="closeSettings()" class="self-start px-4 py-2 text-sm font-medium bg-white/75 border border-white/85 text-slate-600 rounded-lg hover:bg-white flex items-center shadow-sm"><i data-feather="arrow-left" class="w-4 h-4 mr-2"></i> Kembali ke Dashboard</button>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
           <div class="space-y-6">
             <div class="set-card">
-              <div class="px-5 py-3 border-b border-slate-200/60 font-bold text-slate-900 flex items-center"><i data-feather="home" class="w-5 h-5 mr-2 text-primary"></i> Identitas Sekolah &amp; Periode</div>
+              <div class="px-5 py-3 border-b border-slate-200/60 font-medium text-slate-900 flex items-center"><i data-feather="home" class="w-5 h-5 mr-2 text-primary"></i> Identitas Sekolah &amp; Periode</div>
               <div class="p-5 space-y-4">
                 <div><label class="set-label">Nama Resmi Sekolah / Yayasan</label><input type="text" id="p_nama" class="set-input" oninput="renderKop()"></div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -653,19 +685,19 @@
               </div>
             </div>
             <div class="set-card">
-              <div class="px-5 py-3 border-b border-slate-200/60 font-bold text-slate-900 flex items-center justify-between"><span class="flex items-center"><i data-feather="image" class="w-5 h-5 mr-2 text-primary"></i> Pengaturan Logo Kop Surat</span><span class="text-[11px] font-semibold bg-indigo-100/85 text-primary px-2 py-0.5 rounded">1 atau 2 Logo</span></div>
+              <div class="px-5 py-3 border-b border-slate-200/60 font-medium text-slate-900 flex items-center justify-between"><span class="flex items-center"><i data-feather="image" class="w-5 h-5 mr-2 text-primary"></i> Pengaturan Logo Kop Surat</span><span class="text-[11px] font-medium bg-indigo-100/85 text-primary px-2 py-0.5 rounded">1 atau 2 Logo</span></div>
               <div class="p-5 space-y-4">
                 <div class="set-label">Pilihan Tampilan Logo Kop</div>
                 <div class="grid grid-cols-3 gap-2">
-                  <label class="mode-opt cursor-pointer border-2 border-slate-200/80 bg-white/40 rounded-xl p-3 text-center transition" data-mode="DUA_LOGO"><input type="radio" name="p_mode" value="DUA_LOGO" class="sr-only" onchange="onModeChange()"><div class="text-sm font-semibold text-slate-800">2 Logo (Kiri &amp; Kanan)</div><div class="text-[11px] text-slate-400">Standar Kop Resmi</div></label>
-                  <label class="mode-opt cursor-pointer border-2 border-slate-200/80 bg-white/40 rounded-xl p-3 text-center transition" data-mode="SATU_LOGO"><input type="radio" name="p_mode" value="SATU_LOGO" class="sr-only" onchange="onModeChange()"><div class="text-sm font-semibold text-slate-800">1 Logo (Kiri Saja)</div><div class="text-[11px] text-slate-400">Logo Sekolah</div></label>
-                  <label class="mode-opt cursor-pointer border-2 border-slate-200/80 bg-white/40 rounded-xl p-3 text-center transition" data-mode="TANPA_LOGO"><input type="radio" name="p_mode" value="TANPA_LOGO" class="sr-only" onchange="onModeChange()"><div class="text-sm font-semibold text-slate-800">Tanpa Logo</div><div class="text-[11px] text-slate-400">Teks Saja</div></label>
+                  <label class="mode-opt cursor-pointer border-2 border-slate-200/80 bg-white/40 rounded-xl p-3 text-center transition" data-mode="DUA_LOGO"><input type="radio" name="p_mode" value="DUA_LOGO" class="sr-only" onchange="onModeChange()"><div class="text-sm font-medium text-slate-800">2 Logo (Kiri &amp; Kanan)</div><div class="text-[11px] text-slate-400">Standar Kop Resmi</div></label>
+                  <label class="mode-opt cursor-pointer border-2 border-slate-200/80 bg-white/40 rounded-xl p-3 text-center transition" data-mode="SATU_LOGO"><input type="radio" name="p_mode" value="SATU_LOGO" class="sr-only" onchange="onModeChange()"><div class="text-sm font-medium text-slate-800">1 Logo (Kiri Saja)</div><div class="text-[11px] text-slate-400">Logo Sekolah</div></label>
+                  <label class="mode-opt cursor-pointer border-2 border-slate-200/80 bg-white/40 rounded-xl p-3 text-center transition" data-mode="TANPA_LOGO"><input type="radio" name="p_mode" value="TANPA_LOGO" class="sr-only" onchange="onModeChange()"><div class="text-sm font-medium text-slate-800">Tanpa Logo</div><div class="text-[11px] text-slate-400">Teks Saja</div></label>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div id="card_logo_kiri" class="bg-white/50 backdrop-blur-sm border border-slate-200/70 rounded-xl p-4 transition">
-                    <div class="flex justify-between items-center mb-3"><span class="text-sm font-semibold text-slate-800">Logo Kiri (Sekolah / PPDB)</span>
+                  <div id="card_logo_kiri" class="bg-white/50 border border-slate-200/70 rounded-xl p-4 transition">
+                    <div class="flex justify-between items-center mb-3"><span class="text-sm font-medium text-slate-800">Logo Kiri (Sekolah / PPDB)</span>
                       <label class="relative inline-flex items-center cursor-pointer"><input type="checkbox" id="p_logo_kiri_aktif" class="sr-only peer" onchange="renderKop()"><div class="w-10 h-5 bg-slate-300 rounded-full peer-checked:bg-primary transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:bg-white after:rounded-full after:transition peer-checked:after:translate-x-5"></div></label></div>
-                    <div class="mt-3 first:mt-0"><div class="text-xs font-semibold text-slate-600 mb-1">Logo TK IT</div>
+                    <div class="mt-3 first:mt-0"><div class="text-xs font-medium text-slate-600 mb-1">Logo TK IT</div>
                       <input type="text" id="p_logo_kiri_tk_url" class="set-input" placeholder="URL gambar atau upload" oninput="onLogoUrlInput('kiri_tk')">
                       <div class="flex items-center gap-2 mt-2">
                         <div id="thumb_kiri_tk" class="w-10 h-10 shrink-0 rounded-lg border border-slate-200/80 bg-white/80 flex items-center justify-center overflow-hidden" style="font-size:22px"></div>
@@ -673,7 +705,7 @@
                         <button type="button" id="btn_up_kiri_tk" onclick="document.getElementById('file_kiri_tk').click()" class="px-3 py-1.5 text-xs font-medium bg-primary text-white rounded-lg hover:bg-primaryDark">Upload Gambar</button>
                         <button type="button" onclick="clearLogo('kiri_tk')" class="px-3 py-1.5 text-xs font-medium bg-white/80 border border-slate-200/80 text-slate-600 rounded-lg hover:bg-white">Hapus</button>
                       </div></div>
-                    <div class="mt-3 first:mt-0"><div class="text-xs font-semibold text-slate-600 mb-1">Logo SD IT</div>
+                    <div class="mt-3 first:mt-0"><div class="text-xs font-medium text-slate-600 mb-1">Logo SD IT</div>
                       <input type="text" id="p_logo_kiri_sd_url" class="set-input" placeholder="URL gambar atau upload" oninput="onLogoUrlInput('kiri_sd')">
                       <div class="flex items-center gap-2 mt-2">
                         <div id="thumb_kiri_sd" class="w-10 h-10 shrink-0 rounded-lg border border-slate-200/80 bg-white/80 flex items-center justify-center overflow-hidden" style="font-size:22px"></div>
@@ -681,7 +713,7 @@
                         <button type="button" id="btn_up_kiri_sd" onclick="document.getElementById('file_kiri_sd').click()" class="px-3 py-1.5 text-xs font-medium bg-primary text-white rounded-lg hover:bg-primaryDark">Upload Gambar</button>
                         <button type="button" onclick="clearLogo('kiri_sd')" class="px-3 py-1.5 text-xs font-medium bg-white/80 border border-slate-200/80 text-slate-600 rounded-lg hover:bg-white">Hapus</button>
                       </div></div>
-                    <div class="mt-3 first:mt-0"><div class="text-xs font-semibold text-slate-600 mb-1">Logo SMP IT</div>
+                    <div class="mt-3 first:mt-0"><div class="text-xs font-medium text-slate-600 mb-1">Logo SMP IT</div>
                       <input type="text" id="p_logo_kiri_smp_url" class="set-input" placeholder="URL gambar atau upload" oninput="onLogoUrlInput('kiri_smp')">
                       <div class="flex items-center gap-2 mt-2">
                         <div id="thumb_kiri_smp" class="w-10 h-10 shrink-0 rounded-lg border border-slate-200/80 bg-white/80 flex items-center justify-center overflow-hidden" style="font-size:22px"></div>
@@ -689,10 +721,10 @@
                         <button type="button" id="btn_up_kiri_smp" onclick="document.getElementById('file_kiri_smp').click()" class="px-3 py-1.5 text-xs font-medium bg-primary text-white rounded-lg hover:bg-primaryDark">Upload Gambar</button>
                         <button type="button" onclick="clearLogo('kiri_smp')" class="px-3 py-1.5 text-xs font-medium bg-white/80 border border-slate-200/80 text-slate-600 rounded-lg hover:bg-white">Hapus</button>
                       </div></div>
-                    <p class="text-[11px] text-slate-400 mt-3">Kosongkan untuk ikon default kubah masjid 🕌. Di PDF, logo mengikuti jenjang yang dicetak. PNG/JPG/WEBP, maks 1 MB.</p>
+                    <p class="text-[11px] text-slate-400 mt-3">Kosongkan untuk ikon default (bulan sabit). Di PDF, logo mengikuti jenjang yang dicetak. PNG/JPG/WEBP, maks 1 MB.</p>
                   </div>
-                  <div id="card_logo_kanan" class="bg-white/50 backdrop-blur-sm border border-slate-200/70 rounded-xl p-4 transition">
-                    <div class="flex justify-between items-center mb-2"><span class="text-sm font-semibold text-slate-800">Logo Kanan (Yayasan / JSIT)</span>
+                  <div id="card_logo_kanan" class="bg-white/50 border border-slate-200/70 rounded-xl p-4 transition">
+                    <div class="flex justify-between items-center mb-2"><span class="text-sm font-medium text-slate-800">Logo Kanan (Yayasan / JSIT)</span>
                       <label class="relative inline-flex items-center cursor-pointer"><input type="checkbox" id="p_logo_kanan_aktif" class="sr-only peer" onchange="renderKop()"><div class="w-10 h-5 bg-slate-300 rounded-full peer-checked:bg-primary transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:bg-white after:rounded-full after:transition peer-checked:after:translate-x-5"></div></label></div>
                     <input type="text" id="p_logo_kanan_url" class="set-input" placeholder="URL gambar atau upload dari perangkat" oninput="onLogoUrlInput('kanan')">
                     <div class="flex items-center gap-2 mt-3">
@@ -701,18 +733,18 @@
                       <button type="button" id="btn_up_kanan" onclick="document.getElementById('file_kanan').click()" class="px-3 py-2 text-xs font-medium bg-primary text-white rounded-lg hover:bg-primaryDark">Upload Gambar</button>
                       <button type="button" onclick="clearLogo('kanan')" class="px-3 py-2 text-xs font-medium bg-white/80 border border-slate-200/80 text-slate-600 rounded-lg hover:bg-white">Hapus Logo</button>
                     </div>
-                    <p class="text-[11px] text-slate-400 mt-2">Kosongkan untuk ikon default bintang 🌟. PNG/JPG/WEBP, maks 1 MB, tersimpan di Google Drive.</p>
+                    <p class="text-[11px] text-slate-400 mt-2">Kosongkan untuk ikon default (bintang). PNG/JPG/WEBP, maks 1 MB, tersimpan di Google Drive.</p>
                   </div>
                 </div>
               </div>
             </div>
             <div class="set-card">
-              <div class="px-5 py-3 border-b border-slate-200/60 font-bold text-slate-900 flex items-center"><i data-feather="mail" class="w-5 h-5 mr-2 text-primary"></i> Pengaturan Teks Kop Surat &amp; Lembar Cetak</div>
+              <div class="px-5 py-3 border-b border-slate-200/60 font-medium text-slate-900 flex items-center"><i data-feather="mail" class="w-5 h-5 mr-2 text-primary"></i> Pengaturan Teks Kop Surat &amp; Lembar Cetak</div>
               <div class="p-5 space-y-4">
                 <div><label class="set-label">Kop Baris 1 (Nama Yayasan)</label><input type="text" id="p_kop1" class="set-input" oninput="renderKop()"></div>
-                <div><label class="set-label">Kop Baris 2 - TK IT (Nama Lembaga / Satuan Pendidikan)</label><input type="text" id="p_kop2_tk" class="set-input font-bold" oninput="renderKop()"></div>
-                <div><label class="set-label">Kop Baris 2 - SD IT (Nama Lembaga / Satuan Pendidikan)</label><input type="text" id="p_kop2_sd" class="set-input font-bold" oninput="renderKop()"></div>
-                <div><label class="set-label">Kop Baris 2 - SMP IT (Nama Lembaga / Satuan Pendidikan)</label><input type="text" id="p_kop2_smp" class="set-input font-bold" oninput="renderKop()"></div>
+                <div><label class="set-label">Kop Baris 2 - TK IT (Nama Lembaga / Satuan Pendidikan)</label><input type="text" id="p_kop2_tk" class="set-input font-medium" oninput="renderKop()"></div>
+                <div><label class="set-label">Kop Baris 2 - SD IT (Nama Lembaga / Satuan Pendidikan)</label><input type="text" id="p_kop2_sd" class="set-input font-medium" oninput="renderKop()"></div>
+                <div><label class="set-label">Kop Baris 2 - SMP IT (Nama Lembaga / Satuan Pendidikan)</label><input type="text" id="p_kop2_smp" class="set-input font-medium" oninput="renderKop()"></div>
                 <div><label class="set-label">Kop Baris 3 (Alamat Lengkap &amp; Kode Pos)</label><input type="text" id="p_kop3" class="set-input" oninput="renderKop()"></div>
                 <div><label class="set-label">Kop Baris 4 (Kontak Telepon, WA, Web, Email)</label><input type="text" id="p_kop4" class="set-input" oninput="renderKop()"></div>
                 <hr class="border-slate-200/70">
@@ -725,49 +757,49 @@
               </div>
             </div>
             <div class="set-card">
-              <div class="px-5 py-3 border-b border-slate-200/60 font-bold text-slate-900 flex items-center"><i data-feather="database" class="w-5 h-5 mr-2 text-primary"></i> Cadangan Data (Google Drive)</div>
+              <div class="px-5 py-3 border-b border-slate-200/60 font-medium text-slate-900 flex items-center"><i data-feather="database" class="w-5 h-5 mr-2 text-primary"></i> Cadangan Data (Google Drive)</div>
               <div class="p-5 space-y-4">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div><label class="set-label">Jadwal Cadangan Otomatis</label><select id="p_bk_mode" class="set-input"><option value="OFF">Nonaktif</option><option value="HARIAN">Setiap hari (sekitar 02.00)</option><option value="MINGGUAN">Setiap minggu (Minggu, sekitar 02.00)</option></select></div>
                   <div><label class="set-label">Simpan Cadangan Terakhir</label><input type="number" id="p_bk_keep" min="3" max="60" class="set-input"></div>
                 </div>
                 <p class="text-[11px] text-slate-400">Cadangan berupa salinan seluruh spreadsheet di folder <b>Cadangan_PPDB</b> pada Google Drive Anda. Cadangan yang melewati batas dihapus otomatis (dipindah ke tempat sampah Drive). Jadwal berlaku setelah klik <b>Simpan Pengaturan</b>.</p>
-                <div class="flex items-center gap-3"><button type="button" id="btnBackup" onclick="backupNowUI()" class="px-5 py-2.5 text-sm font-semibold bg-white/80 border border-primary text-primary rounded-xl hover:bg-indigo-50">Cadangkan Sekarang</button></div>
+                <div class="flex items-center gap-3"><button type="button" id="btnBackup" onclick="backupNowUI()" class="px-5 py-2.5 text-sm font-medium bg-white/80 border border-primary text-primary rounded-xl hover:bg-indigo-50">Cadangkan Sekarang</button></div>
                 <div><div class="set-label">Cadangan Terbaru</div><div id="bkList" class="text-xs text-slate-500"></div></div>
               </div>
             </div>
             <div class="set-card">
-              <div class="px-5 py-3 border-b border-slate-200/60 font-bold text-slate-900 flex items-center"><i data-feather="lock" class="w-5 h-5 mr-2 text-primary"></i> Keamanan Akun</div>
+              <div class="px-5 py-3 border-b border-slate-200/60 font-medium text-slate-900 flex items-center"><i data-feather="lock" class="w-5 h-5 mr-2 text-primary"></i> Keamanan Akun</div>
               <div class="p-5 space-y-4">
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div><label class="set-label">Password Lama</label><input type="password" id="p_pw_old" autocomplete="current-password" class="set-input"></div>
                   <div><label class="set-label">Password Baru</label><input type="password" id="p_pw_new" autocomplete="new-password" class="set-input" placeholder="Minimal 8 karakter"></div>
                   <div><label class="set-label">Ulangi Password Baru</label><input type="password" id="p_pw_new2" autocomplete="new-password" class="set-input"></div>
                 </div>
-                <div class="flex items-center gap-3"><button type="button" id="btnPw" onclick="ubahPassword()" class="px-5 py-2.5 text-sm font-semibold bg-white/80 border border-primary text-primary rounded-xl hover:bg-indigo-50">Ubah Password</button>
+                <div class="flex items-center gap-3"><button type="button" id="btnPw" onclick="ubahPassword()" class="px-5 py-2.5 text-sm font-medium bg-white/80 border border-primary text-primary rounded-xl hover:bg-indigo-50">Ubah Password</button>
                 <span class="text-[11px] text-slate-400">Password disimpan terenkripsi (hash). Login dikunci 15 menit setelah 5 kali salah.</span></div>
               </div>
             </div>
             <div class="flex flex-wrap items-center gap-3">
-              <button id="btnSimpanSet" onclick="simpanPengaturan()" class="px-6 py-3 text-sm font-semibold bg-primary text-white rounded-xl hover:bg-primaryDark shadow-lg shadow-indigo-200">Simpan Pengaturan</button>
+              <button id="btnSimpanSet" onclick="simpanPengaturan()" class="px-6 py-3 text-sm font-medium bg-primary text-white rounded-xl hover:bg-primaryDark shadow-lg">Simpan Pengaturan</button>
               <button onclick="resetPengaturan()" class="px-5 py-3 text-sm font-medium bg-white/80 border border-slate-300/80 text-slate-600 rounded-xl hover:bg-white">Reset ke Default</button>
               <span id="setStatus" class="text-xs text-slate-400"></span>
             </div>
           </div>
-          <div class="lg:sticky lg:top-6 rounded-xl overflow-hidden shadow-lg shadow-indigo-900/5 border border-white/85 backdrop-blur-md">
-            <div class="bg-slate-900/95 text-white px-4 py-3 flex items-center justify-between text-sm font-semibold"><span class="flex items-center"><i data-feather="eye" class="w-4 h-4 mr-2"></i> Live Preview Kop Surat Resmi</span><span id="kopBadge" class="text-[10px] bg-emerald-600 px-2 py-0.5 rounded">DUA_LOGO</span></div>
+          <div class="lg:sticky lg:top-6 rounded-xl overflow-hidden shadow-lg border border-white/85">
+            <div class="bg-slate-900/95 text-white px-4 py-3 flex items-center justify-between text-sm font-medium"><span class="flex items-center"><i data-feather="eye" class="w-4 h-4 mr-2"></i> Live Preview Kop Surat Resmi</span><span id="kopBadge" class="text-[11px] bg-emerald-600 px-2 py-0.5 rounded">DUA_LOGO</span></div>
             <div id="prevJTabs" class="bg-slate-800/95 px-4 pb-3 flex gap-2"><button type="button" data-j="tk" onclick="setPrevJ('tk')">TK IT</button><button type="button" data-j="sd" onclick="setPrevJ('sd')">SD IT</button><button type="button" data-j="smp" onclick="setPrevJ('smp')">SMP IT</button></div>
-            <div class="bg-white/50 backdrop-blur-sm p-4"><div id="kopPreview" class="bg-white/95 rounded-lg border border-slate-200/80 p-4"></div></div>
+            <div class="bg-white/50 p-4"><div id="kopPreview" class="bg-white/95 rounded-lg border border-slate-200/80 p-4"></div></div>
           </div>
         </div>
       </div>
     </div>
 
     <!-- MODAL EDIT DATA TAMU -->
-    <div id="editModal" data-lenis-prevent class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm items-end md:items-center justify-center md:p-4 overflow-y-auto" onclick="if(event.target===this)closeEdit()">
-      <div class="glass-panel rounded-t-3xl md:rounded-2xl shadow-2xl w-full max-w-lg md:my-auto max-h-[92vh] md:max-h-none overflow-y-auto md:overflow-visible">
+    <div id="editModal" data-lenis-prevent class="hidden fixed inset-0 z-50 bg-slate-900/40 items-end md:items-center justify-center md:p-4 overflow-y-auto" onclick="if(event.target===this)closeEdit()">
+      <div class="glass-panel rounded-t-3xl md:rounded-2xl shadow-lg w-full max-w-lg md:my-auto max-h-[92vh] md:max-h-none overflow-y-auto md:overflow-visible">
         <div class="px-6 py-4 border-b border-slate-200/60 flex items-center justify-between">
-          <h3 class="font-bold text-slate-900 flex items-center"><i data-feather="edit-2" class="w-5 h-5 mr-2 text-primary"></i> Edit Data Tamu</h3>
+          <h3 class="font-medium text-slate-900 flex items-center"><i data-feather="edit-2" class="w-5 h-5 mr-2 text-primary"></i> Edit Data Tamu</h3>
           <button type="button" onclick="closeEdit()" class="text-slate-400 hover:text-slate-600 text-2xl leading-none px-2" aria-label="Tutup">&times;</button>
         </div>
         <div class="p-6 space-y-4">
@@ -788,16 +820,16 @@
         </div>
         <div class="px-6 py-4 border-t border-slate-200/60 flex justify-end gap-3">
           <button type="button" onclick="closeEdit()" class="px-5 py-2.5 text-sm font-medium bg-white/80 border border-slate-300/80 text-slate-600 rounded-xl hover:bg-white">Batal</button>
-          <button type="button" id="btnSimpanEdit" onclick="saveEdit()" class="px-6 py-2.5 text-sm font-semibold bg-primary text-white rounded-xl hover:bg-primaryDark shadow-lg shadow-indigo-200">Simpan Perubahan</button>
+          <button type="button" id="btnSimpanEdit" onclick="saveEdit()" class="px-6 py-2.5 text-sm font-medium bg-primary text-white rounded-xl hover:bg-primaryDark shadow-lg">Simpan Perubahan</button>
         </div>
       </div>
     </div>
 
     <!-- MODAL ALAT: TEMPAT SAMPAH / RIWAYAT / GABUNG -->
-    <div id="toolModal" data-lenis-prevent class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm items-end md:items-center justify-center md:p-4 overflow-y-auto" onclick="if(event.target===this)closeTool()">
-      <div class="glass-panel rounded-t-3xl md:rounded-2xl shadow-2xl w-full max-w-4xl md:my-auto max-h-[92vh] md:max-h-none overflow-y-auto md:overflow-visible">
+    <div id="toolModal" data-lenis-prevent class="hidden fixed inset-0 z-50 bg-slate-900/40 items-end md:items-center justify-center md:p-4 overflow-y-auto" onclick="if(event.target===this)closeTool()">
+      <div class="glass-panel rounded-t-3xl md:rounded-2xl shadow-lg w-full max-w-4xl md:my-auto max-h-[92vh] md:max-h-none overflow-y-auto md:overflow-visible">
         <div class="px-6 py-4 border-b border-slate-200/60 flex items-center justify-between">
-          <h3 id="toolTitle" class="font-bold text-slate-900 flex items-center"></h3>
+          <h3 id="toolTitle" class="font-medium text-slate-900 flex items-center"></h3>
           <button type="button" onclick="closeTool()" class="text-slate-400 hover:text-slate-600 text-2xl leading-none px-2" aria-label="Tutup">&times;</button>
         </div>
         <div id="toolBody" data-lenis-prevent class="p-6 max-h-[70vh] overflow-y-auto"></div>
@@ -808,12 +840,12 @@
 
     <!-- TOAST & DIALOG KONFIRMASI -->
     <div id="toastBox" class="fixed z-[80] top-[4.25rem] md:top-4 right-3 left-3 md:left-auto md:w-96 flex flex-col gap-2 pointer-events-none"></div>
-    <div id="confirmModal" class="hidden fixed inset-0 z-[70] bg-slate-900/40 backdrop-blur-sm items-center justify-center p-4" onclick="if(event.target===this)closeConfirm(false)">
-      <div class="glass-panel rounded-2xl shadow-2xl w-full max-w-sm p-6" role="alertdialog" aria-modal="true" aria-labelledby="confirmMsg">
+    <div id="confirmModal" class="hidden fixed inset-0 z-[70] bg-slate-900/40 items-center justify-center p-4" onclick="if(event.target===this)closeConfirm(false)">
+      <div class="glass-panel rounded-2xl shadow-lg w-full max-w-sm p-6" role="alertdialog" aria-modal="true" aria-labelledby="confirmMsg">
         <p id="confirmMsg" class="text-sm text-slate-700" style="white-space:pre-line"></p>
         <div class="flex justify-end gap-3 mt-6">
           <button id="confirmCancel" type="button" onclick="closeConfirm(false)" class="px-5 py-2.5 text-sm font-medium bg-white/80 border border-slate-300/80 text-slate-600 rounded-xl hover:bg-white">Batal</button>
-          <button id="confirmOk" type="button" onclick="closeConfirm(true)" class="px-5 py-2.5 text-sm font-semibold bg-primary text-white rounded-xl hover:bg-primaryDark">OK</button>
+          <button id="confirmOk" type="button" onclick="closeConfirm(true)" class="px-5 py-2.5 text-sm font-medium bg-primary text-white rounded-xl hover:bg-primaryDark">OK</button>
         </div>
       </div>
     </div>
@@ -822,7 +854,7 @@
 
 <script>
     // Kelas tombol sub-tab (aktif / tidak aktif)
-    const SUBTAB_BASE = 'sub-tab flex-1 py-2.5 md:py-3 text-xs md:text-sm font-semibold rounded-xl transition-all ';
+    const SUBTAB_BASE = 'sub-tab flex-1 py-2.5 md:py-3 text-xs md:text-sm font-medium rounded-xl transition-colors ';
     const SUBTAB_ON = SUBTAB_BASE + 'bg-indigo-50/85 text-primary shadow-sm';
     const SUBTAB_OFF = SUBTAB_BASE + 'text-slate-400 hover:text-slate-600';
 
@@ -1256,7 +1288,7 @@
     }
     function dupBadgeHtml(row) {
         const dl = hpDupList(row);
-        return dl ? '<span class="ml-2 inline-flex items-center px-1.5 py-0.5 rounded-md bg-amber-100/90 text-amber-700 text-[10px] font-semibold" title="' +
+        return dl ? '<span class="ml-2 inline-flex items-center px-1.5 py-0.5 rounded-md bg-amber-100/90 text-amber-700 text-[11px] font-medium" title="' +
             escSet('No. HP sama dengan: ' + dl.filter(x => x.id !== row.id).map(x => formatWIBDate(x.tgl) + ' (' + x.jenjang + ')').join(', ')) + '">Ganda ×' + dl.length + '</span>' : '';
     }
     function closeSwipes() { document.querySelectorAll('.m-swipe.open').forEach(o => o.classList.remove('open')); }
@@ -1408,7 +1440,7 @@
             confirmResolve = resolve;
             $('confirmMsg').innerText = message;
             const ok = $('confirmOk'); ok.innerText = opts.ok || 'OK';
-            ok.className = 'px-5 py-2.5 text-sm font-semibold text-white rounded-xl ' + (opts.danger ? 'bg-rose-600 hover:bg-rose-700' : 'bg-primary hover:bg-primaryDark');
+            ok.className = 'px-5 py-2.5 text-sm font-medium text-white rounded-xl ' + (opts.danger ? 'bg-rose-600 hover:bg-rose-700' : 'bg-primary hover:bg-primaryDark');
             $('confirmCancel').innerText = opts.cancel || 'Batal';
             const m = $('confirmModal'); m.classList.remove('hidden'); m.classList.add('flex');
             setLenisPaused(true);
@@ -1464,7 +1496,7 @@
         const el = $('saveChip');
         if (saveState.failed.length) {
             el.className = 'save-chip err';
-            el.innerHTML = saveState.failed.length + ' perubahan belum tersimpan · <button type="button" onclick="retrySaves()" class="underline font-semibold">Coba lagi</button>';
+            el.innerHTML = saveState.failed.length + ' perubahan belum tersimpan · <button type="button" onclick="retrySaves()" class="underline font-medium">Coba lagi</button>';
         } else if (saveState.pending) { el.className = 'save-chip busy'; el.innerText = 'Menyimpan…'; }
         else if (saveState.justSaved) { el.className = 'save-chip ok'; el.innerText = 'Tersimpan ✓'; }
         else { el.className = 'save-chip hidden'; el.innerText = ''; }
@@ -1829,11 +1861,11 @@
             if (!rows.length) { setToolBody('<div class="py-10 text-center text-slate-400 text-sm">Tempat Sampah kosong.</div>'); return; }
             setToolBody('<p class="text-xs text-slate-400 mb-3">Data di sini tidak tampil di dashboard maupun PDF. Pulihkan untuk mengembalikannya, atau hapus permanen (tidak bisa dibatalkan).</p>' +
                 '<div class="overflow-x-auto"><table class="w-full text-sm"><thead class="text-left text-xs text-slate-500"><tr><th class="py-2 pr-4">Data</th><th class="py-2 pr-4">Jenjang</th><th class="py-2 pr-4">Dihapus</th><th class="py-2 text-right">Aksi</th></tr></thead><tbody>' +
-                rows.map(t => '<tr class="border-t border-slate-200/60 align-middle"><td class="py-3 pr-4"><div class="font-semibold text-slate-800">' + escSet(t.ortu) + (t.siswa && t.siswa !== '-' ? ' <span class="font-normal text-slate-500">/ ' + escSet(t.siswa) + '</span>' : '') + '</div><div class="text-xs text-slate-400">' + escSet(t.hp) + ' · ' + escSet(t.tgl) + (t.ket === 'Lanjut' ? ' · <span class="text-emerald-600 font-semibold">Lanjut' + (t.nopend ? ' ' + escSet(t.nopend) : '') + '</span>' : '') + '</div></td>' +
+                rows.map(t => '<tr class="border-t border-slate-200/60 align-middle"><td class="py-3 pr-4"><div class="font-medium text-slate-800">' + escSet(t.ortu) + (t.siswa && t.siswa !== '-' ? ' <span class="font-normal text-slate-500">/ ' + escSet(t.siswa) + '</span>' : '') + '</div><div class="text-xs text-slate-400">' + escSet(t.hp) + ' · ' + escSet(t.tgl) + (t.ket === 'Lanjut' ? ' · <span class="text-emerald-600 font-medium">Lanjut' + (t.nopend ? ' ' + escSet(t.nopend) : '') + '</span>' : '') + '</div></td>' +
                     '<td class="py-3 pr-4 whitespace-nowrap">' + escSet(t.jenjang) + '</td>' +
                     '<td class="py-3 pr-4 whitespace-nowrap text-xs text-slate-500">' + escSet(t.dihapus) + '<br>oleh ' + escSet(t.oleh) + '</td>' +
-                    '<td class="py-3 text-right whitespace-nowrap"><button type="button" onclick="restoreUI(\'' + escSet(t.id) + '\')" class="px-3 py-1.5 text-xs font-semibold bg-emerald-50/90 text-emerald-700 rounded-lg hover:bg-emerald-100 mr-1">Pulihkan</button>' +
-                    '<button type="button" onclick="purgeUI(\'' + escSet(t.id) + '\')" class="px-3 py-1.5 text-xs font-semibold bg-rose-50/90 text-rose-600 rounded-lg hover:bg-rose-100">Hapus Permanen</button></td></tr>').join('') +
+                    '<td class="py-3 text-right whitespace-nowrap"><button type="button" onclick="restoreUI(\'' + escSet(t.id) + '\')" class="px-3 py-1.5 text-xs font-medium bg-emerald-50/90 text-emerald-700 rounded-lg hover:bg-emerald-100 mr-1">Pulihkan</button>' +
+                    '<button type="button" onclick="purgeUI(\'' + escSet(t.id) + '\')" class="px-3 py-1.5 text-xs font-medium bg-rose-50/90 text-rose-600 rounded-lg hover:bg-rose-100">Hapus Permanen</button></td></tr>').join('') +
                 '</tbody></table></div>');
         }).catch(e => { closeTool(); failAlert(e); });
     }
@@ -1877,7 +1909,7 @@
     const SIDES = ['kiri_tk', 'kiri_sd', 'kiri_smp', 'kanan'];
     let prevJ = 'tk';
     function setPrevJ(j) { prevJ = j; renderKop(); }
-    const LOGO_ICON = { kiri: '🕌', kanan: '🌟' };
+    const LOGO_ICON = { kiri: '\u262A\uFE0E', kanan: '\u2605' };
     const SET_DEFAULT = {
         nama_sekolah: 'Sekolah Islam Terpadu Al Madani', tahun_ajaran: '2026/2027', gelombang: 'Gelombang 1', npsn: '',
         akreditasi: 'Terakreditasi A (Unggul)', mode_logo: 'DUA_LOGO',
@@ -1971,23 +2003,23 @@
         const v = collectSettings(), m = v.mode_logo;
         $('kopBadge').innerText = m;
         SIDES.forEach(s => { $('thumb_' + s).innerHTML = logoHtml(v['logo_' + s + '_url'], s); });
-        document.querySelectorAll('#prevJTabs button').forEach(b => { b.className = 'px-3 py-1 text-[11px] font-semibold rounded-md ' + (b.dataset.j === prevJ ? 'bg-primary text-white' : 'bg-slate-700 text-slate-300'); });
+        document.querySelectorAll('#prevJTabs button').forEach(b => { b.className = 'px-3 py-1 text-[11px] font-medium rounded-md ' + (b.dataset.j === prevJ ? 'bg-primary text-white' : 'bg-slate-700 text-slate-300'); });
         const cell = g => { const s = g === 'kiri' ? 'kiri_' + prevJ : 'kanan'; return '<div class="shrink-0 flex items-center justify-center" style="width:52px;height:52px;font-size:30px">' + (v['logo_' + g + '_aktif'] === 'TRUE' ? logoHtml(v['logo_' + s + '_url'], s) : '') + '</div>'; };
         const line = (t, cls) => t.trim() ? '<div class="' + cls + '">' + escSet(t) + '</div>' : '';
         const tgl = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
         $('kopPreview').innerHTML =
             '<div class="flex items-center gap-2">' + (m !== 'TANPA_LOGO' ? cell('kiri') : '') +
             '<div class="flex-1 text-center leading-tight">' +
-              line(v.kop_1, 'text-[10px] font-semibold text-slate-700') + line(v['kop_2_' + prevJ], 'text-[12px] font-bold text-slate-900') +
-              line(v.kop_3, 'text-[8px] text-slate-600') + line(v.kop_4, 'text-[8px] text-slate-600') +
+              line(v.kop_1, 'text-[11px] font-medium text-slate-700') + line(v['kop_2_' + prevJ], 'text-[12px] font-medium text-slate-900') +
+              line(v.kop_3, 'text-[11px] text-slate-600') + line(v.kop_4, 'text-[11px] text-slate-600') +
             '</div>' + (m === 'DUA_LOGO' ? cell('kanan') : (m === 'SATU_LOGO' ? '<div class="shrink-0" style="width:52px"></div>' : '')) + '</div>' +
             '<div class="border-t-2 border-slate-900 my-2"></div>' +
-            '<div class="text-center mt-3"><div class="text-[12px] font-bold underline text-slate-900">KARTU TANDA BUKTI PENDAFTARAN</div>' +
-            '<div class="text-[9px] text-slate-500">Tahun Ajaran ' + escSet(v.tahun_ajaran) + ' · ' + escSet(v.gelombang) + '</div></div>' +
-            '<div class="my-3 p-3 text-[9px] text-slate-500 bg-slate-50 border border-slate-200 rounded">[Pratinjau Format Cetak Dokumen Resmi PPDB ' + escSet(v.nama_sekolah) + ' dengan Kop Surat 1 atau 2 Logo]</div>' +
-            '<div class="border-t border-slate-200 pt-3 text-right text-[10px] text-slate-700 leading-snug">' +
+            '<div class="text-center mt-3"><div class="text-[12px] font-medium underline text-slate-900">KARTU TANDA BUKTI PENDAFTARAN</div>' +
+            '<div class="text-[11px] text-slate-500">Tahun Ajaran ' + escSet(v.tahun_ajaran) + ' · ' + escSet(v.gelombang) + '</div></div>' +
+            '<div class="my-3 p-3 text-[11px] text-slate-500 bg-slate-50 border border-slate-200 rounded">[Pratinjau Format Cetak Dokumen Resmi PPDB ' + escSet(v.nama_sekolah) + ' dengan Kop Surat 1 atau 2 Logo]</div>' +
+            '<div class="border-t border-slate-200 pt-3 text-right text-[11px] text-slate-700 leading-snug">' +
               '<div>' + escSet(v.kota_ttd) + ', ' + tgl + '</div><div>' + escSet(v.jabatan_ttd) + ',</div><div style="height:34px"></div>' +
-              '<div class="font-bold underline">( ' + escSet(v.nama_ttd) + ' )</div><div class="text-[8px] font-mono text-slate-500">NIP: ' + escSet(v.nip_ttd) + '</div></div>';
+              '<div class="font-medium underline">( ' + escSet(v.nama_ttd) + ' )</div><div class="text-[11px] font-mono text-slate-500">NIP: ' + escSet(v.nip_ttd) + '</div></div>';
     }
 
     function onLogoUrlInput(side) { logoFileId[side] = ''; renderKop(); }
@@ -2090,18 +2122,15 @@
 
             metrics.innerHTML = `
                 <div class="glass-card p-4 rounded-2xl flex items-center">
-                    <div class="w-12 h-12 rounded-full bg-indigo-100/85 text-primary flex items-center justify-center mr-4"><i data-feather="users"></i></div>
-                    <div><p class="text-slate-400 text-xs font-medium">Total Tamu</p><h3 class="text-2xl font-bold text-slate-800">${dataUnit.length}</h3></div>
+                    <div><p class="text-slate-400 text-xs font-medium">Total Tamu</p><h3 class="text-2xl font-medium text-slate-800">${dataUnit.length}</h3></div>
                 </div>
                 <div class="glass-card p-4 rounded-2xl flex items-center">
-                    <div class="w-10 h-10 rounded-full bg-sky-100/85 text-sky-500 flex items-center justify-center mr-3"><i data-feather="map-pin" class="w-4 h-4"></i></div>
                     <div class="text-xs text-slate-500 space-y-1 font-medium">
                         <div>Offline: <b class="text-slate-800">${mOff}</b></div>
                         <div>Online: <b class="text-slate-800">${mOn}</b></div>
                     </div>
                 </div>
                 <div class="glass-card p-4 rounded-2xl flex items-center">
-                    <div class="w-10 h-10 rounded-full bg-amber-100/85 text-amber-500 flex items-center justify-center mr-3"><i data-feather="check-square" class="w-4 h-4"></i></div>
                     <div class="text-xs text-slate-500 space-y-1 font-medium">
                         <div>Lanjut Mendaftar: <b class="text-emerald-600">${mSdh}</b></div>
                         <div>Belum Mendaftar: <b class="text-slate-800">${mBlm}</b></div>
@@ -2111,18 +2140,18 @@
             `;
 
             let subHeaderHtml = '';
-            if(currentUnit === 'TK IT') subHeaderHtml = '<th class="py-4 px-6 font-semibold whitespace-nowrap">Kelompok</th>';
-            else if(currentUnit === 'SMP IT') subHeaderHtml = '<th class="py-4 px-6 font-semibold whitespace-nowrap">Program</th>';
+            if(currentUnit === 'TK IT') subHeaderHtml = '<th class="py-4 px-6 font-medium whitespace-nowrap">Kelompok</th>';
+            else if(currentUnit === 'SMP IT') subHeaderHtml = '<th class="py-4 px-6 font-medium whitespace-nowrap">Program</th>';
 
             thead.innerHTML = `
-                <tr class="text-slate-600 border-b border-slate-200/70 text-left text-[13px] uppercase tracking-wider">
-                    <th class="py-4 px-6 font-semibold rounded-tl-xl whitespace-nowrap">Tanggal</th>
-                    <th class="py-4 px-6 font-semibold whitespace-nowrap">Nama Ortu</th>
-                    <th class="py-4 px-6 font-semibold min-w-[220px] max-w-[340px]">Alamat & No HP</th>
-                    <th class="py-4 px-6 font-semibold whitespace-nowrap">Metode Survei</th>
+                <tr class="text-slate-600 border-b border-slate-200/70 text-left text-[13px]">
+                    <th class="py-4 px-6 font-medium rounded-tl-xl whitespace-nowrap">Tanggal</th>
+                    <th class="py-4 px-6 font-medium whitespace-nowrap">Nama Ortu</th>
+                    <th class="py-4 px-6 font-medium min-w-[220px] max-w-[340px]">Alamat & No HP</th>
+                    <th class="py-4 px-6 font-medium whitespace-nowrap">Metode Survei</th>
                     ${subHeaderHtml}
-                    <th class="py-4 px-6 font-semibold whitespace-nowrap text-center">Keterangan</th>
-                    <th class="py-4 px-6 font-semibold rounded-tr-xl whitespace-nowrap text-center">Aksi</th>
+                    <th class="py-4 px-6 font-medium whitespace-nowrap text-center">Keterangan</th>
+                    <th class="py-4 px-6 font-medium rounded-tr-xl whitespace-nowrap text-center">Aksi</th>
                 </tr>
             `;
             
@@ -2153,7 +2182,7 @@
                     <td class="py-4 px-6 text-sm text-slate-800 align-middle whitespace-nowrap">${escSet(row.metode)}</td>
                     ${subCellHtml}
                     <td class="py-4 px-6 align-middle text-center">
-                        <select onchange="updateData('${row.id}', 'ket', this.value)" class="bg-slate-100/80 backdrop-blur-sm border border-slate-200/70 text-slate-800 rounded-xl px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary min-w-[150px] cursor-pointer hover:bg-white/90 transition-colors">
+                        <select onchange="updateData('${row.id}', 'ket', this.value)" class="bg-slate-100/80 border border-slate-200/70 text-slate-800 rounded-xl px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary min-w-[150px] cursor-pointer hover:bg-white/90 transition-colors">
                             <option value="Belum" ${row.ket==='Belum'?'selected':''}>Belum</option>
                             <option value="Lanjut" ${row.ket==='Lanjut'?'selected':''}>Lanjut (Mendaftar)</option>
                             <option value="Tidak" ${row.ket==='Tidak'?'selected':''}>Tidak</option>
@@ -2191,7 +2220,6 @@
             let mOn = dataTampil.filter(d=>d.metode.includes('Online')).length;
             let metricMetodeHtml = `
                 <div class="glass-card p-4 rounded-2xl flex items-center">
-                    <div class="w-10 h-10 rounded-full bg-sky-100/85 text-sky-500 flex items-center justify-center mr-3 shrink-0"><i data-feather="map-pin" class="w-4 h-4"></i></div>
                     <div class="text-xs text-slate-500 space-y-1 font-medium">
                         <div>Offline: <b class="text-slate-800">${mOff}</b></div>
                         <div>Online: <b class="text-slate-800">${mOn}</b></div>
@@ -2210,7 +2238,7 @@
                 metricProgramHtml = `
                     <div class="glass-card py-3 px-2 rounded-2xl flex items-center justify-center">
                         <div class="flex items-center px-2 w-full justify-center">
-                            <div class="w-10 h-10 bg-indigo-50/85 border border-indigo-100/80 text-primary rounded-xl flex items-center justify-center text-xl font-bold mr-3">A</div>
+                            <div class="w-10 h-10 bg-indigo-50/85 border border-indigo-100/80 text-primary rounded-xl flex items-center justify-center text-xl font-medium mr-3">A</div>
                             <div class="flex flex-col text-[13px] text-slate-500 space-y-0.5">
                                 <div class="flex justify-between w-10"><span>L:</span> <span class="text-slate-800 font-medium">${l_A}</span></div>
                                 <div class="flex justify-between w-10"><span>P:</span> <span class="text-slate-800 font-medium">${p_A}</span></div>
@@ -2218,7 +2246,7 @@
                         </div>
                         <div class="w-px h-10 bg-slate-200/80 mx-1"></div>
                         <div class="flex items-center px-2 w-full justify-center">
-                            <div class="w-10 h-10 bg-indigo-50/85 border border-indigo-100/80 text-primary rounded-xl flex items-center justify-center text-xl font-bold mr-3">B</div>
+                            <div class="w-10 h-10 bg-indigo-50/85 border border-indigo-100/80 text-primary rounded-xl flex items-center justify-center text-xl font-medium mr-3">B</div>
                             <div class="flex flex-col text-[13px] text-slate-500 space-y-0.5">
                                 <div class="flex justify-between w-10"><span>L:</span> <span class="text-slate-800 font-medium">${l_B}</span></div>
                                 <div class="flex justify-between w-10"><span>P:</span> <span class="text-slate-800 font-medium">${p_B}</span></div>
@@ -2237,7 +2265,7 @@
                 metricProgramHtml = `
                     <div class="glass-card py-3 px-2 rounded-2xl flex items-center justify-center">
                         <div class="flex flex-col items-center w-full">
-                            <div class="w-10/12 py-1 bg-indigo-50/85 border border-indigo-100/80 rounded-lg text-center text-xs font-semibold text-primary mb-2">Boarding</div>
+                            <div class="w-10/12 py-1 bg-indigo-50/85 border border-indigo-100/80 rounded-lg text-center text-xs font-medium text-primary mb-2">Boarding</div>
                             <div class="flex space-x-3 text-[13px] text-slate-500">
                                 <div>L: <span class="text-slate-800 font-medium">${l_B}</span></div>
                                 <div>P: <span class="text-slate-800 font-medium">${p_B}</span></div>
@@ -2245,7 +2273,7 @@
                         </div>
                         <div class="w-px h-12 bg-slate-200/80 mx-1"></div>
                         <div class="flex flex-col items-center w-full">
-                            <div class="w-10/12 py-1 bg-indigo-50/85 border border-indigo-100/80 rounded-lg text-center text-xs font-semibold text-primary mb-2">Reguler</div>
+                            <div class="w-10/12 py-1 bg-indigo-50/85 border border-indigo-100/80 rounded-lg text-center text-xs font-medium text-primary mb-2">Reguler</div>
                             <div class="flex space-x-3 text-[13px] text-slate-500">
                                 <div>L: <span class="text-slate-800 font-medium">${l_R}</span></div>
                                 <div>P: <span class="text-slate-800 font-medium">${p_R}</span></div>
@@ -2259,7 +2287,7 @@
                 metricProgramHtml = `
                     <div class="glass-card py-3 px-4 rounded-2xl flex items-center justify-center">
                         <div class="flex flex-col items-center w-full">
-                            <div class="w-3/4 py-1.5 bg-indigo-50/85 border border-indigo-100/80 rounded-lg text-center text-sm font-semibold text-primary mb-3">Semua Siswa</div>
+                            <div class="w-3/4 py-1.5 bg-indigo-50/85 border border-indigo-100/80 rounded-lg text-center text-sm font-medium text-primary mb-3">Semua Siswa</div>
                             <div class="flex space-x-8 text-sm text-slate-500">
                                 <div>L: <span class="text-slate-800 font-medium">${l}</span></div>
                                 <div>P: <span class="text-slate-800 font-medium">${p}</span></div>
@@ -2271,28 +2299,27 @@
 
             metrics.innerHTML = `
                 <div class="glass-card p-4 rounded-2xl flex items-center">
-                    <div class="w-12 h-12 rounded-full bg-emerald-100/85 text-emerald-500 flex items-center justify-center mr-4 shrink-0"><i data-feather="user-check"></i></div>
-                    <div><p class="text-slate-400 text-xs font-medium">Siswa Lanjut (Mendaftar)</p><h3 class="text-2xl font-bold text-slate-800">${dataTampil.length}</h3></div>
+                    <div><p class="text-slate-400 text-xs font-medium">Siswa Lanjut (Mendaftar)</p><h3 class="text-2xl font-medium text-slate-800">${dataTampil.length}</h3></div>
                 </div>
                 ${metricMetodeHtml}
                 ${metricProgramHtml}
             `;
 
             let subHeaderHtml = '';
-            if(currentUnit === 'TK IT') subHeaderHtml = '<th class="py-4 px-6 font-semibold whitespace-nowrap">Kelompok</th>';
-            else if(currentUnit === 'SMP IT') subHeaderHtml = '<th class="py-4 px-6 font-semibold whitespace-nowrap">Program</th>';
+            if(currentUnit === 'TK IT') subHeaderHtml = '<th class="py-4 px-6 font-medium whitespace-nowrap">Kelompok</th>';
+            else if(currentUnit === 'SMP IT') subHeaderHtml = '<th class="py-4 px-6 font-medium whitespace-nowrap">Program</th>';
 
             thead.innerHTML = `
-                <tr class="text-slate-600 border-b border-slate-200/70 text-left text-[13px] uppercase tracking-wider">
-                    <th class="py-4 px-6 font-semibold rounded-tl-xl whitespace-nowrap">NO. PENDAFTARAN</th>
-                    <th class="py-4 px-6 font-semibold whitespace-nowrap">Tanggal</th>
-                    <th class="py-4 px-6 font-semibold whitespace-nowrap">Nama Ortu</th>
-                    <th class="py-4 px-6 font-semibold whitespace-nowrap">Nama Siswa</th>
-                    <th class="py-4 px-6 font-semibold whitespace-nowrap">Gender</th>
-                    <th class="py-4 px-6 font-semibold whitespace-nowrap">Usia</th>
-                    <th class="py-4 px-6 font-semibold whitespace-nowrap">Alamat</th>
+                <tr class="text-slate-600 border-b border-slate-200/70 text-left text-[13px]">
+                    <th class="py-4 px-6 font-medium rounded-tl-xl whitespace-nowrap">NO. PENDAFTARAN</th>
+                    <th class="py-4 px-6 font-medium whitespace-nowrap">Tanggal</th>
+                    <th class="py-4 px-6 font-medium whitespace-nowrap">Nama Ortu</th>
+                    <th class="py-4 px-6 font-medium whitespace-nowrap">Nama Siswa</th>
+                    <th class="py-4 px-6 font-medium whitespace-nowrap">Gender</th>
+                    <th class="py-4 px-6 font-medium whitespace-nowrap">Usia</th>
+                    <th class="py-4 px-6 font-medium whitespace-nowrap">Alamat</th>
                     ${subHeaderHtml}
-                    <th class="py-4 px-6 font-semibold rounded-tr-xl whitespace-nowrap">Gelombang</th>
+                    <th class="py-4 px-6 font-medium rounded-tr-xl whitespace-nowrap">Gelombang</th>
                 </tr>
             `;
 
