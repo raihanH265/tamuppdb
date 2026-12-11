@@ -310,8 +310,6 @@
             #btnDense { display: none !important; }
             #fltExtra.open { grid-template-columns: 1fr 1fr; }
             #fltExtra.open > label { grid-column: 1 / -1; padding-bottom: 0; }
-            #metricCards { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: .75rem; margin: 0 -1rem 1rem; padding: 0 1rem .25rem; }
-            #metricCards > * { flex: 0 0 80%; scroll-snap-align: center; min-width: 0; }
         }
 
         /* Kartu data (HP) */
@@ -332,8 +330,19 @@
         .m-grid.one { grid-template-columns: 1fr; }
         .m-field label { display: block; margin-bottom: .25rem; font-size: .66rem; font-weight: 600; text-transform:; letter-spacing: .04em; color: #9A9A94; }
         .m-card input.table-input, .m-card select.table-input { width: 100% !important; min-width: 0; }
-        .m-st-lanjut { background: rgba(236, 253, 245, 0.88) !important; color: #047857 !important; border-color: #A7F3D0 !important; }
-        .m-st-tidak { background: rgba(255, 241, 242, 0.88) !important; color: #BE123C !important; border-color: #FECDD3 !important; }
+        .m-st-lanjut { background-color: #E3EFE9 !important; color: #1F5F4A !important; border-color: #BBD3C8 !important; }
+        .m-st-belum { background-color: #FAF2DC !important; color: #755715 !important; border-color: #EBDCAE !important; }
+        .m-st-tidak { background-color: #F7E9E6 !important; color: #94413A !important; border-color: #E8CBC5 !important; }
+        select[class*="m-st-"] option { background: #fff; color: #1C1C1A; }
+        .stat { display: flex; gap: 1.25rem; }
+        .stat-group { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+        .stat-group + .stat-group { border-left: 1px solid #E4E4E0; padding-left: 1.25rem; }
+        .stat p { font-size: 13px; color: #6A6A66; }
+        .stat-nums { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: .25rem 0 .5rem; }
+        .stat-nums b { display: block; font-size: 28px; line-height: 2rem; font-weight: 500; color: #1C1C1A; font-variant-numeric: tabular-nums; }
+        .stat-nums span { display: flex; align-items: center; gap: .3rem; font-size: 12px; color: #6A6A66; }
+        .stat-nums span i { width: 8px; height: 8px; border-radius: 2px; }
+        .stat-bar { display: flex; height: 4px; margin-top: auto; border-radius: 2px; overflow: hidden; background: #EDEDEA; }
 
         /* ===== Toast, indikator simpan, tombol mini ===== */
         .toast { pointer-events: auto; padding: .75rem 1rem; border-radius: .9rem; font-size: .85rem; line-height: 1.4; color: #fff; backdrop-filter: blur(12px); box-shadow: 0 10px 25px -8px rgba(15, 23, 42, .35); opacity: 0; transform: translateY(-8px); transition: opacity .25s, transform .25s; white-space: pre-line; cursor: pointer; }
@@ -370,6 +379,8 @@
             #sideBar.collapsed h2, #sideBar.collapsed span[class*="md:inline"] { display: none; }
             #sideBar.collapsed .nav-item { font-size: 0; justify-content: center; }
             #sideBar.collapsed .nav-item svg { margin: 0; }
+            #sideBar.collapsed .nav-item[data-short] svg { display: none; }
+            #sideBar.collapsed .nav-item[data-short]::after { content: attr(data-short); font-size: .8125rem; }
             #sideBar.collapsed .sb-head { flex-direction: column; gap: .5rem; }
             #sideBar.collapsed #btnSide svg { transform: rotate(180deg); margin: 0 auto; }
             #sideBar.collapsed button { justify-content: center; }
@@ -439,6 +450,28 @@
             .nav-item:not(.active):hover { background: #EFEFEC; }
             #tableBody tr:hover { background: #F7F7F5 !important; box-shadow: none; }
             .sortable:hover { background: none; }
+        }
+
+        /* ===== Rapikan tampilan HP ===== */
+        @media (max-width: 767px) {
+            #metricCards { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-bottom: 1rem; }
+            #metricCards > :last-child { grid-column: 1 / -1; }
+            #metricCards .stat { padding: .8rem; gap: .8rem; min-width: 0; }
+            #metricCards .stat-group + .stat-group { padding-left: .8rem; }
+            #metricCards .stat-nums { column-gap: 1rem; }
+            #sideBar { background: #FAFAF9; }
+            .flt-btn { border-color: var(--line); background: #fff; box-shadow: none; }
+            .m-card input.table-input, .m-card select.table-input:not([class*="m-st-"]) { border-color: var(--line); background-color: #fff; }
+            .m-under { visibility: hidden; transition: visibility 0s .22s; }
+            .m-swipe.open .m-under, .m-swipe.dragging .m-under { visibility: visible; transition: none; }
+            .mode-grid { grid-template-columns: 1fr; }
+            .pw-row { flex-direction: column; align-items: stretch; }
+            .set-actions > button { flex: 1 1 100%; }
+            .kop-bed { padding: .5rem; }
+            #kopPreview { padding: .75rem; }
+            #kopPreview .shrink-0 { width: 40px !important; }
+            #kopPreview div { font-size: 10px; }
+            #kopPreview .shrink-0, #kopPreview .shrink-0 > * { font-size: 24px; }
         }
     </style>
 </head>
@@ -580,9 +613,9 @@
                 <button type="button" onclick="toggleSidebar()" id="btnSide" title="Ciutkan menu" aria-label="Ciutkan menu" class="hidden md:flex items-center justify-center p-1.5 rounded-lg text-slate-400 hover:text-primary hover:bg-white/60 transition-colors"><i data-feather="chevrons-left" class="w-4 h-4"></i></button>
             </div>
             <nav class="fixed md:static bottom-0 inset-x-0 z-30 flex md:block justify-around gap-1 md:gap-0 bg-white/85 md:bg-transparent md:backdrop-blur-none border-t md:border-0 border-slate-200 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:p-0 md:space-y-2 md:flex-1 shadow-[0_-4px_20px_rgba(99,102,241,0.08)] md:shadow-none">
-                <a href="#" onclick="switchUnit('TK IT')" id="nav_TK IT" class="nav-item flex flex-col md:flex-row flex-1 md:flex-none items-center justify-center md:justify-start p-2 md:p-3 rounded-xl text-[11px] md:text-sm text-slate-600 hover:bg-white/60 transition-colors font-medium"><i data-feather="smile" class="ic-nav w-5 h-5 mr-0 md:mr-3 mb-0.5 md:mb-0"></i> TK IT</a>
-                <a href="#" onclick="switchUnit('SD IT')" id="nav_SD IT" class="nav-item flex flex-col md:flex-row flex-1 md:flex-none items-center justify-center md:justify-start p-2 md:p-3 rounded-xl text-[11px] md:text-sm text-slate-600 hover:bg-white/60 transition-colors font-medium"><i data-feather="book-open" class="ic-nav w-5 h-5 mr-0 md:mr-3 mb-0.5 md:mb-0"></i> SD IT</a>
-                <a href="#" onclick="switchUnit('SMP IT')" id="nav_SMP IT" class="nav-item flex flex-col md:flex-row flex-1 md:flex-none items-center justify-center md:justify-start p-2 md:p-3 rounded-xl text-[11px] md:text-sm text-slate-600 hover:bg-white/60 transition-colors font-medium"><i data-feather="monitor" class="ic-nav w-5 h-5 mr-0 md:mr-3 mb-0.5 md:mb-0"></i> SMP IT</a>
+                <a href="#" onclick="switchUnit('TK IT')" id="nav_TK IT" data-short="TK" title="TK IT" class="nav-item flex flex-col md:flex-row flex-1 md:flex-none items-center justify-center md:justify-start p-2 md:p-3 rounded-xl text-[11px] md:text-sm text-slate-600 hover:bg-white/60 transition-colors font-medium"><i data-feather="smile" class="ic-nav w-5 h-5 mr-0 md:mr-3 mb-0.5 md:mb-0"></i> TK IT</a>
+                <a href="#" onclick="switchUnit('SD IT')" id="nav_SD IT" data-short="SD" title="SD IT" class="nav-item flex flex-col md:flex-row flex-1 md:flex-none items-center justify-center md:justify-start p-2 md:p-3 rounded-xl text-[11px] md:text-sm text-slate-600 hover:bg-white/60 transition-colors font-medium"><i data-feather="book-open" class="ic-nav w-5 h-5 mr-0 md:mr-3 mb-0.5 md:mb-0"></i> SD IT</a>
+                <a href="#" onclick="switchUnit('SMP IT')" id="nav_SMP IT" data-short="SMP" title="SMP IT" class="nav-item flex flex-col md:flex-row flex-1 md:flex-none items-center justify-center md:justify-start p-2 md:p-3 rounded-xl text-[11px] md:text-sm text-slate-600 hover:bg-white/60 transition-colors font-medium"><i data-feather="monitor" class="ic-nav w-5 h-5 mr-0 md:mr-3 mb-0.5 md:mb-0"></i> SMP IT</a>
             </nav>
             <div class="flex md:block gap-1 md:border-t border-slate-200/60 md:pt-4 md:mt-4">
                 <button onclick="openSettings()" title="Pengaturan" aria-label="Pengaturan" class="md:w-full text-left flex items-center p-2.5 md:p-3 text-sm text-slate-500 hover:text-primary transition-colors"><i data-feather="settings" class="ic-nav w-5 h-5 md:w-4 md:h-4 md:mr-2"></i><span class="hidden md:inline">Pengaturan</span></button>
@@ -621,7 +654,7 @@
                     <div class="flex flex-wrap items-end gap-2 md:gap-3">
                         <div class="relative flex-1 min-w-[150px] md:min-w-[220px]">
                             <i data-feather="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                            <input type="text" id="flt_q" aria-label="Cari data" oninput="onFilterInput()" placeholder="Nama ortu, nama siswa, alamat, atau no. HP..." class="set-input" style="padding-left:2.25rem">
+                            <input type="text" id="flt_q" aria-label="Cari data" oninput="onFilterInput()" placeholder="Cari nama, alamat, HP" class="set-input" style="padding-left:2.25rem">
                         </div>
                         <button type="button" id="btnFltToggle" onclick="toggleFilter()" aria-expanded="false" aria-controls="fltExtra" title="Filter" class="flt-btn"><i data-feather="filter"></i><span class="hidden md:inline ml-2 text-sm font-medium">Filter</span><span id="fltBadge" class="hidden ml-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-white text-[11px] leading-[18px] text-center font-medium"></span></button>
                         <button type="button" id="btnFltReset" onclick="resetFilter()" title="Reset filter" aria-label="Reset filter" class="flt-btn icon"><i data-feather="rotate-ccw"></i></button>
@@ -669,7 +702,7 @@
       <div class="max-w-6xl mx-auto">
         <div class="flex flex-col md:flex-row md:items-start justify-between gap-3 mb-6">
           <div>
-            <h2 class="text-2xl md:text-3xl font-medium text-slate-900 flex items-center"><i data-feather="settings" class="w-7 h-7 mr-3 text-primary"></i> Pengaturan sistem PPDB</h2>
+            <h2 class="text-2xl md:text-3xl font-medium text-slate-900 flex items-center"><i data-feather="settings" class="w-7 h-7 mr-3 text-primary"></i><span>Pengaturan sistem PPDB</span></h2>
             <p class="text-slate-500 text-sm mt-1">Kelola identitas sekolah, tahun ajaran, logo, dan kop surat resmi.</p>
           </div>
           <button onclick="closeSettings()" class="self-start px-4 py-2 text-sm font-medium bg-white/75 border border-white/85 text-slate-600 rounded-lg hover:bg-white flex items-center shadow-sm"><i data-feather="arrow-left" class="w-4 h-4 mr-2"></i> Kembali ke dashboard</button>
@@ -692,7 +725,7 @@
               <div class="px-5 py-3 border-b border-slate-200/60 font-medium text-slate-900 flex items-center justify-between"><span class="flex items-center"><i data-feather="image" class="w-5 h-5 mr-2 text-primary"></i> Pengaturan logo kop surat</span><span class="text-[11px] font-medium bg-indigo-100/85 text-primary px-2 py-0.5 rounded">1 atau 2 Logo</span></div>
               <div class="p-5 space-y-4">
                 <div class="set-label">Pilihan tampilan logo kop</div>
-                <div class="grid grid-cols-3 gap-2">
+                <div class="mode-grid grid grid-cols-3 gap-2">
                   <label class="mode-opt cursor-pointer border-2 border-slate-200/80 bg-white/40 rounded-xl p-3 text-center transition" data-mode="DUA_LOGO"><input type="radio" name="p_mode" value="DUA_LOGO" class="sr-only" onchange="onModeChange()"><div class="text-sm font-medium text-slate-800">2 logo (kiri &amp; kanan)</div><div class="text-[11px] text-slate-400">Standar kop resmi</div></label>
                   <label class="mode-opt cursor-pointer border-2 border-slate-200/80 bg-white/40 rounded-xl p-3 text-center transition" data-mode="SATU_LOGO"><input type="radio" name="p_mode" value="SATU_LOGO" class="sr-only" onchange="onModeChange()"><div class="text-sm font-medium text-slate-800">1 logo (kiri saja)</div><div class="text-[11px] text-slate-400">Logo sekolah</div></label>
                   <label class="mode-opt cursor-pointer border-2 border-slate-200/80 bg-white/40 rounded-xl p-3 text-center transition" data-mode="TANPA_LOGO"><input type="radio" name="p_mode" value="TANPA_LOGO" class="sr-only" onchange="onModeChange()"><div class="text-sm font-medium text-slate-800">Tanpa logo</div><div class="text-[11px] text-slate-400">Teks saja</div></label>
@@ -780,20 +813,20 @@
                   <div><label class="set-label">Password baru</label><input type="password" id="p_pw_new" autocomplete="new-password" class="set-input" placeholder="Minimal 8 karakter"></div>
                   <div><label class="set-label">Ulangi password baru</label><input type="password" id="p_pw_new2" autocomplete="new-password" class="set-input"></div>
                 </div>
-                <div class="flex items-center gap-3"><button type="button" id="btnPw" onclick="ubahPassword()" class="px-5 py-2.5 text-sm font-medium bg-white/80 border border-primary text-primary rounded-xl hover:bg-indigo-50">Ubah password</button>
+                <div class="pw-row flex items-center gap-3"><button type="button" id="btnPw" onclick="ubahPassword()" class="px-5 py-2.5 text-sm font-medium bg-white/80 border border-primary text-primary rounded-xl hover:bg-indigo-50">Ubah password</button>
                 <span class="text-[11px] text-slate-400">Password disimpan terenkripsi (hash). Login dikunci 15 menit setelah 5 kali salah.</span></div>
               </div>
             </div>
-            <div class="flex flex-wrap items-center gap-3">
+            <div class="set-actions flex flex-wrap items-center gap-3">
               <button id="btnSimpanSet" onclick="simpanPengaturan()" class="px-6 py-3 text-sm font-medium bg-primary text-white rounded-xl hover:bg-primaryDark shadow-lg">Simpan pengaturan</button>
               <button onclick="resetPengaturan()" class="px-5 py-3 text-sm font-medium bg-white/80 border border-slate-300/80 text-slate-600 rounded-xl hover:bg-white">Reset ke default</button>
               <span id="setStatus" class="text-xs text-slate-400"></span>
             </div>
           </div>
           <div class="lg:sticky lg:top-6">
-            <div class="text-slate-700 px-1 pb-3 flex items-center justify-between text-sm font-medium"><span class="flex items-center">Pratinjau kop surat</span><span id="kopBadge" class="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded">DUA_LOGO</span></div>
+            <div class="text-slate-700 px-1 pb-3 flex items-center justify-between text-sm font-medium"><span class="flex items-center">Pratinjau kop surat</span></div>
             <div id="prevJTabs" class="pb-3 flex gap-2"><button type="button" data-j="tk" onclick="setPrevJ('tk')">TK IT</button><button type="button" data-j="sd" onclick="setPrevJ('sd')">SD IT</button><button type="button" data-j="smp" onclick="setPrevJ('smp')">SMP IT</button></div>
-            <div class="bg-slate-100 rounded-xl p-6"><div id="kopPreview" class="bg-white p-6 rounded-sm shadow-[0_1px_2px_rgba(0,0,0,.08),0_8px_24px_rgba(0,0,0,.08)]"></div></div>
+            <div class="kop-bed bg-slate-100 rounded-xl p-6"><div id="kopPreview" class="bg-white p-6 rounded-sm shadow-[0_1px_2px_rgba(0,0,0,.08),0_8px_24px_rgba(0,0,0,.08)]"></div></div>
           </div>
         </div>
       </div>
@@ -945,7 +978,6 @@
 
         // Aktifkan drag-to-scroll (tahan klik & geser kanan-kiri / atas-bawah)
         enableDragScroll($('tblWrap'), { x: true, y: true });
-        enableDragScroll($('metricCards'), { x: true, y: false });
 
         // Animasi judul muncul per kata pada halaman awal
         animateTitleWords(document.querySelector('#viewForm h1'), $('appRoot'));
@@ -1312,10 +1344,11 @@
         return dl ? '<span class="ml-2 inline-flex items-center px-1.5 py-0.5 rounded-md bg-amber-100/90 text-amber-700 text-[11px] font-medium" title="' +
             escSet('No. HP sama dengan: ' + dl.filter(x => x.id !== row.id).map(x => formatWIBDate(x.tgl) + ' (' + x.jenjang + ')').join(', ')) + '">Ganda ×' + dl.length + '</span>' : '';
     }
+    function ketClass(k) { return k === 'Lanjut' ? ' m-st-lanjut' : (k === 'Tidak' ? ' m-st-tidak' : ' m-st-belum'); }
     function closeSwipes() { document.querySelectorAll('.m-swipe.open').forEach(o => o.classList.remove('open')); }
 
     function cardAwal(row, dupBadge) {
-        const st = row.ket === 'Lanjut' ? ' m-st-lanjut' : (row.ket === 'Tidak' ? ' m-st-tidak' : '');
+        const st = ketClass(row.ket);
         const hp = String(row.hp || '');
         const subChip = (row.sub && row.sub !== '-') ? '<span class="m-chip alt">' + escSet(row.sub) + '</span>' : '';
         const opt = (v, t) => '<option value="' + v + '"' + (row.ket === v ? ' selected' : '') + '>' + t + '</option>';
@@ -1339,7 +1372,7 @@
         const inNoPend = '<input type="text" placeholder="No..." value="' + escSet(row.nopend || '') + '"' + blur('nopend') + ' class="table-input">';
         const inTgl = '<input type="date" value="' + tglVal + '"' + blur('ts_lanjut') + ' class="table-input">';
         const inSiswa = '<input type="text" placeholder="Nama..." value="' + escSet(row.siswa === '-' ? '' : row.siswa) + '"' + blur('siswa') + ' class="table-input' + (dupSw ? ' is-dup' : '') + '"' + (dupSw ? ' title="Nama siswa ini muncul lebih dari satu kali di jenjang ini"' : '') + '>';
-        const inUsia = '<input type="text" placeholder="0 thn" value="' + escSet(row.usia === '-' ? '' : row.usia) + '"' + blur('usia') + ' class="table-input">';
+        const inUsia = '<input type="text" placeholder="Isi usia" value="' + escSet(row.usia === '-' ? '' : row.usia) + '"' + blur('usia') + ' class="table-input">';
         const o = (cur, v, t) => '<option value="' + v + '"' + (cur === v ? ' selected' : '') + '>' + t + '</option>';
         const jk = '<select onchange="updateData(\'' + id + '\', \'jk\', this.value)" class="table-input cursor-pointer">' + o(row.jk, '-', 'Pilih') + o(row.jk, 'Laki-laki', 'Laki-laki') + o(row.jk, 'Perempuan', 'Perempuan') + '</select>';
         const gel = '<select onchange="updateData(\'' + id + '\', \'gel\', this.value)" class="table-input cursor-pointer !text-primary">' + o(row.gel, '', 'Pilih') + o(row.gel, 'Gel 1', 'Gelombang 1') + o(row.gel, 'Gel 2', 'Gelombang 2') + '</select>';
@@ -1956,7 +1989,7 @@
         $('viewSettings').classList.remove('hidden');
         feather.replace();
         if (lenisMain) lenisMain.scrollTo(0, { immediate: true });
-        animateTitleWords(document.querySelector('#viewSettings h2'), $('appRoot'));
+        animateTitleWords(document.querySelector('#viewSettings h2 span'), $('appRoot'));
         if (IS_PREVIEW) { fillSettings(SET_DEFAULT); return; }
         fillSettings(SET_DEFAULT);
         $('setStatus').innerText = 'Memuat pengaturan...';
@@ -2022,7 +2055,6 @@
 
     function renderKop() {
         const v = collectSettings(), m = v.mode_logo;
-        $('kopBadge').innerText = m;
         SIDES.forEach(s => { $('thumb_' + s).innerHTML = logoHtml(v['logo_' + s + '_url'], s); });
         document.querySelectorAll('#prevJTabs button').forEach(b => { b.className = 'px-3 py-1 text-[11px] font-medium rounded-md ' + (b.dataset.j === prevJ ? 'bg-primary text-white' : 'bg-slate-100 text-slate-600'); });
         const cell = g => { const s = g === 'kiri' ? 'kiri_' + prevJ : 'kanan'; return '<div class="shrink-0 flex items-center justify-center" style="width:52px;height:52px;font-size:30px">' + (v['logo_' + g + '_aktif'] === 'TRUE' ? logoHtml(v['logo_' + s + '_url'], s) : '') + '</div>'; };
@@ -2114,6 +2146,17 @@
         }
     }
 
+    // Kartu statistik seragam. groups: [judul, [[nama, jumlah, warna], ...]]
+    function statCard(...groups) {
+        return '<div class="glass-card p-4 rounded-2xl stat">' + groups.map(([title, items]) => {
+            const bar = items.length > 1 ? '<div class="stat-bar">' + items.map(([, n, c]) => '<i style="flex:' + n + ';background:' + c + '"></i>').join('') + '</div>' : '';
+            return '<div class="stat-group"><p>' + title + '</p><div class="stat-nums">' +
+                items.map(([name, n, c]) => '<div><b>' + n + '</b>' + (name ? '<span><i style="background:' + c + '"></i>' + name + '</span>' : '') + '</div>').join('') +
+                '</div>' + bar + '</div>';
+        }).join('') + '</div>';
+    }
+    const C_HIJAU = '#1F5F4A', C_MUDA = '#A9C7BA', C_KUNING = '#D9B45B', C_MERAH = '#D08C82';
+
     function renderDashboard() {
         const tbody = $('tableBody');
         const thead = $('tableHead');
@@ -2141,24 +2184,10 @@
             const mBlm = dataUnit.filter(d=>d.ket === 'Belum').length;
             const mBatal = dataUnit.filter(d=>d.ket === 'Tidak').length;
 
-            metrics.innerHTML = `
-                <div class="glass-card p-4 rounded-2xl flex items-center">
-                    <div><p class="text-slate-500 text-[13px]">Total tamu</p><h3 class="text-[28px] leading-8 font-medium text-slate-900 mt-1">${dataUnit.length}</h3></div>
-                </div>
-                <div class="glass-card p-4 rounded-2xl flex items-center">
-                    <div class="text-xs text-slate-500 space-y-1 font-medium">
-                        <div>Offline: <b class="text-slate-800">${mOff}</b></div>
-                        <div>Online: <b class="text-slate-800">${mOn}</b></div>
-                    </div>
-                </div>
-                <div class="glass-card p-4 rounded-2xl flex items-center">
-                    <div class="text-xs text-slate-500 space-y-1 font-medium">
-                        <div>Lanjut mendaftar: <b class="text-emerald-600">${mSdh}</b></div>
-                        <div>Belum mendaftar: <b class="text-slate-800">${mBlm}</b></div>
-                        <div>Tidak/Batal: <b class="text-red-500">${mBatal}</b></div>
-                    </div>
-                </div>
-            `;
+            metrics.innerHTML =
+                statCard(['Total tamu', [['', dataUnit.length]]]) +
+                statCard(['Metode survei', [['Offline', mOff, C_MUDA], ['Online', mOn, C_HIJAU]]]) +
+                statCard(['Keterangan', [['Lanjut', mSdh, C_HIJAU], ['Belum', mBlm, C_KUNING], ['Tidak', mBatal, C_MERAH]]]);
 
             let subHeaderHtml = '';
             if(currentUnit === 'TK IT') subHeaderHtml = '<th class="py-4 px-6 font-medium whitespace-nowrap">Kelompok</th>';
@@ -2205,7 +2234,7 @@
                     <td class="py-4 px-6 text-sm text-slate-800 align-middle whitespace-nowrap">${escSet(row.metode)}</td>
                     ${subCellHtml}
                     <td class="py-4 px-6 align-middle text-center">
-                        <select onchange="updateData('${row.id}', 'ket', this.value)" class="bg-slate-100/80 border border-slate-200/70 text-slate-800 rounded-xl px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary min-w-[150px] cursor-pointer hover:bg-white/90 transition-colors">
+                        <select onchange="updateData('${row.id}', 'ket', this.value)" class="bg-slate-100/80 border border-slate-200/70 text-slate-800 rounded-xl px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary min-w-[150px] cursor-pointer hover:bg-white/90 transition-colors${ketClass(row.ket)}">
                             <option value="Belum" ${row.ket==='Belum'?'selected':''}>Belum</option>
                             <option value="Lanjut" ${row.ket==='Lanjut'?'selected':''}>Lanjut (Mendaftar)</option>
                             <option value="Tidak" ${row.ket==='Tidak'?'selected':''}>Tidak</option>
@@ -2237,96 +2266,16 @@
             
             filteredDataLength = dataTampil.length;
 
-            let metricProgramHtml = '';
             
             let mOff = dataTampil.filter(d=>d.metode.includes('Offline')).length;
             let mOn = dataTampil.filter(d=>d.metode.includes('Online')).length;
-            let metricMetodeHtml = `
-                <div class="glass-card p-4 rounded-2xl flex items-center">
-                    <div class="text-xs text-slate-500 space-y-1 font-medium">
-                        <div>Offline: <b class="text-slate-800">${mOff}</b></div>
-                        <div>Online: <b class="text-slate-800">${mOn}</b></div>
-                    </div>
-                </div>
-            `;
-
-            if(currentUnit === 'TK IT') {
-                let sdA = dataTampil.filter(d => d.sub === 'Kelompok A');
-                let sdB = dataTampil.filter(d => d.sub === 'Kelompok B');
-                let l_A = sdA.filter(d => d.jk === 'Laki-laki').length;
-                let p_A = sdA.filter(d => d.jk === 'Perempuan').length;
-                let l_B = sdB.filter(d => d.jk === 'Laki-laki').length;
-                let p_B = sdB.filter(d => d.jk === 'Perempuan').length;
-                
-                metricProgramHtml = `
-                    <div class="glass-card py-3 px-2 rounded-2xl flex items-center justify-center">
-                        <div class="flex items-center px-2 w-full justify-center">
-                            <div class="w-10 h-10 bg-indigo-50/85 border border-indigo-100/80 text-primary rounded-xl flex items-center justify-center text-xl font-medium mr-3">A</div>
-                            <div class="flex flex-col text-[13px] text-slate-500 space-y-0.5">
-                                <div class="flex justify-between w-10"><span>L:</span> <span class="text-slate-800 font-medium">${l_A}</span></div>
-                                <div class="flex justify-between w-10"><span>P:</span> <span class="text-slate-800 font-medium">${p_A}</span></div>
-                            </div>
-                        </div>
-                        <div class="w-px h-10 bg-slate-200/80 mx-1"></div>
-                        <div class="flex items-center px-2 w-full justify-center">
-                            <div class="w-10 h-10 bg-indigo-50/85 border border-indigo-100/80 text-primary rounded-xl flex items-center justify-center text-xl font-medium mr-3">B</div>
-                            <div class="flex flex-col text-[13px] text-slate-500 space-y-0.5">
-                                <div class="flex justify-between w-10"><span>L:</span> <span class="text-slate-800 font-medium">${l_B}</span></div>
-                                <div class="flex justify-between w-10"><span>P:</span> <span class="text-slate-800 font-medium">${p_B}</span></div>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            } else if (currentUnit === 'SMP IT') {
-                let sdB = dataTampil.filter(d => d.sub === 'Boarding');
-                let sdR = dataTampil.filter(d => d.sub === 'Reguler');
-                let l_B = sdB.filter(d => d.jk === 'Laki-laki').length;
-                let p_B = sdB.filter(d => d.jk === 'Perempuan').length;
-                let l_R = sdR.filter(d => d.jk === 'Laki-laki').length;
-                let p_R = sdR.filter(d => d.jk === 'Perempuan').length;
-                
-                metricProgramHtml = `
-                    <div class="glass-card py-3 px-2 rounded-2xl flex items-center justify-center">
-                        <div class="flex flex-col items-center w-full">
-                            <div class="w-10/12 py-1 bg-indigo-50/85 border border-indigo-100/80 rounded-lg text-center text-xs font-medium text-primary mb-2">Boarding</div>
-                            <div class="flex space-x-3 text-[13px] text-slate-500">
-                                <div>L: <span class="text-slate-800 font-medium">${l_B}</span></div>
-                                <div>P: <span class="text-slate-800 font-medium">${p_B}</span></div>
-                            </div>
-                        </div>
-                        <div class="w-px h-12 bg-slate-200/80 mx-1"></div>
-                        <div class="flex flex-col items-center w-full">
-                            <div class="w-10/12 py-1 bg-indigo-50/85 border border-indigo-100/80 rounded-lg text-center text-xs font-medium text-primary mb-2">Reguler</div>
-                            <div class="flex space-x-3 text-[13px] text-slate-500">
-                                <div>L: <span class="text-slate-800 font-medium">${l_R}</span></div>
-                                <div>P: <span class="text-slate-800 font-medium">${p_R}</span></div>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            } else {
-                let l = dataTampil.filter(d => d.jk === 'Laki-laki').length;
-                let p = dataTampil.filter(d => d.jk === 'Perempuan').length;
-                metricProgramHtml = `
-                    <div class="glass-card py-3 px-4 rounded-2xl flex items-center justify-center">
-                        <div class="flex flex-col items-center w-full">
-                            <div class="w-3/4 py-1.5 bg-indigo-50/85 border border-indigo-100/80 rounded-lg text-center text-sm font-medium text-primary mb-3">Semua siswa</div>
-                            <div class="flex space-x-8 text-sm text-slate-500">
-                                <div>L: <span class="text-slate-800 font-medium">${l}</span></div>
-                                <div>P: <span class="text-slate-800 font-medium">${p}</span></div>
-                            </div>
-                        </div>
-                    </div>
-                 `;
-            }
-
-            metrics.innerHTML = `
-                <div class="glass-card p-4 rounded-2xl flex items-center">
-                    <div><p class="text-slate-500 text-[13px]">Siswa lanjut (mendaftar)</p><h3 class="text-[28px] leading-8 font-medium text-slate-900 mt-1">${dataTampil.length}</h3></div>
-                </div>
-                ${metricMetodeHtml}
-                ${metricProgramHtml}
-            `;
+            const jk = (list, a, b) => [[a, list.filter(d => d.jk === 'Laki-laki').length, C_HIJAU], [b, list.filter(d => d.jk === 'Perempuan').length, C_MUDA]];
+            const bagian = { 'TK IT': ['Kelompok A', 'Kelompok B'], 'SMP IT': ['Boarding', 'Reguler'] }[currentUnit];
+            metrics.innerHTML =
+                statCard(['Siswa lanjut (mendaftar)', [['', dataTampil.length]]]) +
+                statCard(['Metode survei', [['Offline', mOff, C_MUDA], ['Online', mOn, C_HIJAU]]]) +
+                (bagian ? statCard(...bagian.map(n => [n, jk(dataTampil.filter(d => d.sub === n), 'L', 'P')]))
+                        : statCard(['Semua siswa', jk(dataTampil, 'Laki-laki', 'Perempuan')]));
 
             let subHeaderHtml = '';
             if(currentUnit === 'TK IT') subHeaderHtml = '<th class="py-4 px-6 font-medium whitespace-nowrap">Kelompok</th>';
@@ -2334,7 +2283,7 @@
 
             thead.innerHTML = `
                 <tr class="text-slate-500 border-b border-slate-200 text-left text-xs font-medium">
-                    <th class="py-4 px-6 font-medium rounded-tl-xl whitespace-nowrap">NO. PENDAFTARAN</th>
+                    <th class="py-4 px-6 font-medium rounded-tl-xl whitespace-nowrap">No. pendaftaran</th>
                     <th class="py-4 px-6 font-medium whitespace-nowrap">Tanggal</th>
                     <th class="py-4 px-6 font-medium whitespace-nowrap">Nama ortu</th>
                     <th class="py-4 px-6 font-medium whitespace-nowrap">Nama siswa</th>
@@ -2351,7 +2300,7 @@
             const pageData = dataTampil.slice(startIdx, startIdx + itemsPerPage);
 
             const colCh = (fn, min, max) => Math.min(max, Math.max(min, ...dataTampil.map(r => String(fn(r) || '').length + 2)));
-            const wNo = colCh(r => r.nopend, 12, 24), wSiswa = colCh(r => r.siswa === '-' ? '' : r.siswa, 16, 34), wUsia = colCh(r => r.usia === '-' ? '' : r.usia, 8, 14);
+            const wNo = colCh(r => r.nopend, 12, 24), wSiswa = colCh(r => r.siswa === '-' ? '' : r.siswa, 16, 34), wUsia = colCh(r => r.usia === '-' ? '' : r.usia, 11, 14);
             pageData.forEach(row => {
                 let tr = document.createElement('tr');
                 tr.className = "border-b border-slate-200/50 hover:bg-indigo-50/40 transition-colors";
@@ -2363,7 +2312,7 @@
 
                 const dupSw = !!swDupList(row);
                 let inSiswa = `<input type="text" placeholder="Nama..." value="${escSet(row.siswa==='-'?'':row.siswa)}" onblur="updateData('${row.id}', 'siswa', this.value)" class="table-input${dupSw ? ' is-dup' : ''}" style="width:${wSiswa}ch"${dupSw ? ' title="Nama siswa ini muncul lebih dari satu kali di jenjang ini"' : ''}>`;
-                let inUsia = `<input type="text" placeholder="0 thn" value="${escSet(row.usia==='-'?'':row.usia)}" onblur="updateData('${row.id}', 'usia', this.value)" class="table-input" style="width:${wUsia}ch">`;
+                let inUsia = `<input type="text" placeholder="Isi usia" value="${escSet(row.usia==='-'?'':row.usia)}" onblur="updateData('${row.id}', 'usia', this.value)" class="table-input" style="width:${wUsia}ch">`;
                 
                 let selJk = `
                     <select onchange="updateData('${row.id}', 'jk', this.value)" class="table-input cursor-pointer">
