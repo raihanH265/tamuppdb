@@ -396,6 +396,7 @@
         .m-swipe .m-card { position: relative; z-index: 1; transition: transform .22s ease; touch-action: pan-y; }
         .m-swipe.dragging .m-card { transition: none; }
         .m-more { min-width: 36px; height: 36px; margin: -6px -6px -6px 0; font-size: 1.25rem; line-height: 1; color: #6A6A66; border-radius: 8px; }
+        tr.is-mundur td:not(:last-child), .m-card.is-mundur > :not(label) { opacity: .5; }
         .skel { background: #E4E4E0; animation: skel 1.2s ease-in-out infinite alternate; }
         @keyframes skel { to { opacity: .5; } }
         @media (prefers-reduced-motion: reduce) { .skel { animation: none; } }
@@ -458,6 +459,7 @@
 
         /* ===== Rapikan tampilan HP ===== */
         @media (max-width: 767px) {
+            #fltBar { position: sticky; top: var(--sbh, 3.5rem); z-index: 10; background: #fff; padding-bottom: .5rem; border-bottom: 1px solid var(--line); max-height: 60vh; overflow-y: auto; }
             #metricCards { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-bottom: 1rem; }
             #metricCards > :last-child { grid-column: 1 / -1; }
             #metricCards .stat { padding: .8rem; gap: .8rem; min-width: 0; }
@@ -486,6 +488,7 @@
     
     <!-- 1. VIEW: FORMULIR PUBLIK -->
     <div id="viewForm" class="min-h-screen py-10 px-4 flex justify-center items-start">
+        <button type="button" onclick="switchView('login')" title="Login admin" aria-label="Login admin" class="fixed top-3 right-3 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-white border border-slate-200 text-slate-400 hover:text-primary"><i data-feather="lock" class="w-4 h-4"></i></button>
         <div class="glass-panel w-full max-w-3xl rounded-3xl p-6 md:p-10">
             <div class="flex flex-col md:flex-row justify-between items-center mb-8 border-b border-slate-200/60 pb-6">
                 <div class="mb-4 md:mb-0 text-center md:text-left">
@@ -588,9 +591,6 @@
                 <div id="successSummary" class="inline-block bg-white/70 border border-white/85 text-slate-600 text-sm rounded-xl px-5 py-3 mb-6"></div>
                 <div><button type="button" onclick="showFormAgain()" class="px-6 py-3 text-sm font-medium bg-primary text-white rounded-xl hover:bg-primaryDark shadow-lg">Isi formulir lagi</button></div>
             </div>
-            <div class="mt-8 text-center">
-                <button onclick="switchView('login')" class="text-xs text-slate-400 hover:text-primary">Login admin</button>
-            </div>
         </div>
     </div>
 
@@ -655,13 +655,13 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6" id="metricCards"></div>
             <div id="trendChart" class="mb-6"></div>
 
-            <div class="glass-panel rounded-2xl overflow-hidden">
+            <div class="glass-panel rounded-2xl md:overflow-hidden">
                 <div class="flex gap-6 border-b border-slate-200 px-4">
                     <button onclick="switchSubTab('awal')" id="tab_awal" class="sub-tab flex-none px-1 py-3 text-sm font-medium transition-colors bg-indigo-50/85 text-primary">Data tamu</button>
                     <button onclick="switchSubTab('lanjut')" id="tab_lanjut" class="sub-tab flex-none px-1 py-3 text-sm font-medium transition-colors text-slate-400 hover:text-slate-600">Data lanjut<span class="hidden md:inline"> mendaftar</span></button>
                 </div>
                 <!-- Pencarian & Filter -->
-                <div class="px-4 pt-4">
+                <div id="fltBar" class="px-4 pt-4">
                     <div class="flex flex-wrap items-end gap-2 md:gap-3">
                         <div class="relative flex-1 min-w-[150px] md:min-w-[220px]">
                             <i data-feather="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
@@ -1395,13 +1395,14 @@
         const jk = '<select onchange="updateData(\'' + id + '\', \'jk\', this.value)" class="table-input cursor-pointer">' + o(row.jk, '-', 'Pilih') + o(row.jk, 'Laki-laki', 'Laki-laki') + o(row.jk, 'Perempuan', 'Perempuan') + '</select>';
         const gel = '<select onchange="updateData(\'' + id + '\', \'gel\', this.value)" class="table-input cursor-pointer !text-primary">' + o(row.gel, '', 'Pilih') + o(row.gel, 'Gel 1', 'Gelombang 1') + o(row.gel, 'Gel 2', 'Gelombang 2') + '</select>';
         const subChip = (row.sub && row.sub !== '-') ? '<span class="m-chip alt">' + escSet(row.sub) + '</span>' : '';
-        return '<article class="m-card">' +
+        return '<article class="m-card' + (row.mundur === 'Ya' ? ' is-mundur' : '') + '">' +
             '<div class="m-head"><div class="m-title">' + escSet(row.ortu) + '</div><div class="flex items-center gap-2">' + subChip + waButton(row.hp) + '</div></div>' +
             '<p class="m-addr">' + escSet(row.alamat) + '</p>' +
             '<div class="m-grid">' + mField('No. pendaftaran', inNoPend) + mField('Gelombang', gel) + '</div>' +
             '<div class="m-grid one">' + mField('Nama siswa', inSiswa) + '</div>' +
             '<div class="m-grid">' + mField('Gender', jk) + mField('Usia', inUsia) + '</div>' +
             '<div class="m-grid one">' + mField('Tanggal', inTgl) + '</div>' +
+            '<label class="flex items-center gap-2 text-sm text-slate-600 mt-3 cursor-pointer"><input type="checkbox"' + (row.mundur === 'Ya' ? ' checked' : '') + ' onchange="updateData(\'' + id + '\', \'mundur\', this.checked ? \'Ya\' : \'\')" class="rounded text-primary w-4 h-4"> Tidak dilanjutkan di sini</label>' +
             '</article>';
     }
 
@@ -2195,6 +2196,7 @@
         const tbody = $('tableBody');
         const thead = $('tableHead');
         const metrics = $('metricCards');
+        document.documentElement.style.setProperty('--sbh', $('sideBar').offsetHeight + 'px'); // bar atas HP, tempat filter menempel
         tbody.innerHTML = ''; metrics.innerHTML = ''; $('trendChart').innerHTML = '';
         const mlist = $('mobileList'); mlist.innerHTML = '';
         if (loadState !== 'ok') {
@@ -2319,7 +2321,7 @@
             const jk = (list, a, b) => [[a, list.filter(d => d.jk === 'Laki-laki').length, C_HIJAU], [b, list.filter(d => d.jk === 'Perempuan').length, C_MUDA]];
             const bagian = { 'TK IT': ['Kelompok A', 'Kelompok B'], 'SMP IT': ['Boarding', 'Reguler'] }[currentUnit];
             metrics.innerHTML =
-                statCard(['Siswa lanjut (mendaftar)', [['', dataTampil.length]]]) +
+                statCard(['Siswa lanjut (mendaftar)', [['', dataTampil.length]]], ['Tidak dilanjutkan', [['', dataTampil.filter(d => d.mundur === 'Ya').length]]]) +
                 statCard(['Metode survei', [['Offline', mOff, C_MUDA], ['Online', mOn, C_HIJAU]]]) +
                 (bagian ? statCard(...bagian.map(n => [n, jk(dataTampil.filter(d => d.sub === n), 'L', 'P')]))
                         : statCard(['Semua siswa', jk(dataTampil, 'Laki-laki', 'Perempuan')]));
@@ -2338,7 +2340,8 @@
                     <th class="py-4 px-6 font-medium whitespace-nowrap">Usia</th>
                     <th class="py-4 px-6 font-medium whitespace-nowrap">Alamat</th>
                     ${subHeaderHtml}
-                    <th class="py-4 px-6 font-medium rounded-tr-xl whitespace-nowrap">Gelombang</th>
+                    <th class="py-4 px-6 font-medium whitespace-nowrap">Gelombang</th>
+                    <th class="py-4 px-6 font-medium rounded-tr-xl whitespace-nowrap text-center">Tidak dilanjutkan</th>
                 </tr>
             `;
 
@@ -2350,7 +2353,7 @@
             const wNo = colCh(r => r.nopend, 12, 24), wSiswa = colCh(r => r.siswa === '-' ? '' : r.siswa, 16, 34), wUsia = colCh(r => r.usia === '-' ? '' : r.usia, 11, 14);
             pageData.forEach(row => {
                 let tr = document.createElement('tr');
-                tr.className = "border-b border-slate-200/50 hover:bg-indigo-50/40 transition-colors";
+                tr.className = "border-b border-slate-200/50 hover:bg-indigo-50/40 transition-colors" + (row.mundur === 'Ya' ? ' is-mundur' : '');
                 
                 let inNoPend = `<input type="text" placeholder="No..." value="${escSet(row.nopend||'')}" onblur="updateData('${row.id}', 'nopend', this.value)" class="table-input" style="width:${wNo}ch">`;
                 
@@ -2390,6 +2393,7 @@
                             <option value="Gel 2" ${row.gel==='Gel 2'?'selected':''}>Gelombang 2</option>
                         </select>
                     </td>
+                    <td class="py-4 px-6 align-middle text-center"><input type="checkbox" ${row.mundur === 'Ya' ? 'checked' : ''} onchange="updateData('${row.id}', 'mundur', this.checked ? 'Ya' : '')" aria-label="Tidak dilanjutkan di sekolah ini" class="rounded text-primary w-4 h-4 cursor-pointer"></td>
                 `;
                 tbody.appendChild(tr);
             });
