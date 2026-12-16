@@ -2234,7 +2234,7 @@
 
             metrics.innerHTML =
                 statCard(['Total tamu', [['', dataUnit.length]]]) +
-                statCard(['Metode survei', [['Offline', mOff, C_MUDA], ['Online', mOn, C_HIJAU]]]) +
+                statCard(['Metode survei', [['Online', mOn, C_HIJAU], ['Offline', mOff, C_MUDA]]]) +
                 statCard(['Keterangan', [['Lanjut', mSdh, C_HIJAU], ['Belum', mBlm, C_KUNING], ['Tidak', mBatal, C_MERAH]]]);
             $('trendChart').innerHTML = trendHtml(dataUnit);
 
@@ -2323,7 +2323,7 @@
             const bagian = { 'TK IT': ['Kelompok A', 'Kelompok B'], 'SMP IT': ['Boarding', 'Reguler'] }[currentUnit];
             metrics.innerHTML =
                 statCard(['Siswa lanjut (total ' + dataTampil.length + ')', [['Dilanjutkan', dataTampil.length - nMundur, C_HIJAU], ['Tidak dilanjutkan', nMundur, C_MERAH]]]) +
-                statCard(['Metode survei', [['Offline', mOff, C_MUDA], ['Online', mOn, C_HIJAU]]]) +
+                statCard(['Metode survei', [['Online', mOn, C_HIJAU], ['Offline', mOff, C_MUDA]]]) +
                 (bagian ? statCard(...bagian.map(n => [n, jk(dataTampil.filter(d => d.sub === n), 'L', 'P')]))
                         : statCard(['Semua siswa', jk(dataTampil, 'Laki-laki', 'Perempuan')]));
 
