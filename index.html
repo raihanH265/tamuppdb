@@ -337,7 +337,7 @@
         .stat { display: flex; gap: 1.25rem; }
         .stat-group { flex: 1; min-width: 0; display: flex; flex-direction: column; }
         .stat-group + .stat-group { border-left: 1px solid #E4E4E0; padding-left: 1.25rem; }
-        .stat p { font-size: 13px; color: #6A6A66; }
+        .stat p { font-size: 13px; color: #6A6A66; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .stat-nums { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: .25rem 0 .5rem; }
         .stat-nums b { display: block; font-size: 28px; line-height: 2rem; font-weight: 500; color: #1C1C1A; font-variant-numeric: tabular-nums; }
         .stat-nums span { display: flex; align-items: center; gap: .3rem; font-size: 12px; color: #6A6A66; }
@@ -461,7 +461,7 @@
         @media (max-width: 767px) {
             #fltBar { position: sticky; top: var(--sbh, 3.5rem); z-index: 10; background: #fff; padding-bottom: .5rem; border-bottom: 1px solid var(--line); max-height: 60vh; overflow-y: auto; }
             #metricCards { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-bottom: 1rem; }
-            #metricCards > :last-child { grid-column: 1 / -1; }
+            #metricCards > :last-child, #metricCards > .stat-wide { grid-column: 1 / -1; }
             #metricCards .stat { padding: .8rem; gap: .8rem; min-width: 0; }
             #metricCards .stat-group + .stat-group { padding-left: .8rem; }
             #metricCards .stat-nums { column-gap: 1rem; }
@@ -2183,7 +2183,7 @@
             '<div class="flex items-end gap-2" style="height:140px">' + cols + '</div></div>';
     }
     function statCard(...groups) {
-        return '<div class="glass-card p-4 rounded-2xl stat">' + groups.map(([title, items]) => {
+        return '<div class="glass-card p-4 rounded-2xl stat' + (groups.length > 1 ? ' stat-wide' : '') + '">' + groups.map(([title, items]) => {
             const bar = items.length > 1 ? '<div class="stat-bar">' + items.map(([, n, c]) => '<i style="flex:' + n + ';background:' + c + '"></i>').join('') + '</div>' : '';
             return '<div class="stat-group"><p>' + title + '</p><div class="stat-nums">' +
                 items.map(([name, n, c]) => '<div><b>' + n + '</b>' + (name ? '<span><i style="background:' + c + '"></i>' + name + '</span>' : '') + '</div>').join('') +
@@ -2321,7 +2321,7 @@
             const jk = (list, a, b) => [[a, list.filter(d => d.jk === 'Laki-laki').length, C_HIJAU], [b, list.filter(d => d.jk === 'Perempuan').length, C_MUDA]];
             const bagian = { 'TK IT': ['Kelompok A', 'Kelompok B'], 'SMP IT': ['Boarding', 'Reguler'] }[currentUnit];
             metrics.innerHTML =
-                statCard(['Siswa lanjut (mendaftar)', [['', dataTampil.length]]], ['Tidak dilanjutkan', [['', dataTampil.filter(d => d.mundur === 'Ya').length]]]) +
+                statCard(['Siswa lanjut', [['', dataTampil.length]]], ['Tidak dilanjutkan', [['', dataTampil.filter(d => d.mundur === 'Ya').length]]]) +
                 statCard(['Metode survei', [['Offline', mOff, C_MUDA], ['Online', mOn, C_HIJAU]]]) +
                 (bagian ? statCard(...bagian.map(n => [n, jk(dataTampil.filter(d => d.sub === n), 'L', 'P')]))
                         : statCard(['Semua siswa', jk(dataTampil, 'Laki-laki', 'Perempuan')]));
