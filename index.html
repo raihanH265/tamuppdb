@@ -488,8 +488,8 @@
     
     <!-- 1. VIEW: FORMULIR PUBLIK -->
     <div id="viewForm" class="min-h-screen py-10 px-4 flex justify-center items-start">
-        <button type="button" onclick="switchView('login')" title="Login admin" aria-label="Login admin" class="fixed top-3 right-3 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-white border border-slate-200 text-slate-400 hover:text-primary"><i data-feather="lock" class="w-4 h-4"></i></button>
-        <div class="glass-panel w-full max-w-3xl rounded-3xl p-6 md:p-10">
+        <div class="glass-panel relative w-full max-w-3xl rounded-3xl p-6 pt-16 md:p-10">
+            <button type="button" onclick="switchView('login')" title="Login admin" aria-label="Login admin" class="absolute top-3 right-3 md:top-5 md:right-5 w-10 h-10 flex items-center justify-center rounded-full border border-slate-200 text-slate-500 hover:text-primary hover:bg-slate-50"><i data-feather="user" class="w-5 h-5"></i></button>
             <div class="flex flex-col md:flex-row justify-between items-center mb-8 border-b border-slate-200/60 pb-6">
                 <div class="mb-4 md:mb-0 text-center md:text-left">
                     <h1 class="text-2xl font-medium text-slate-900">Buku tamu survei PPDB</h1>
@@ -606,7 +606,8 @@
             <h2 class="text-xl font-medium text-slate-900 mb-6 text-center">Admin PPDB</h2>
             <form onsubmit="doLogin(event)" class="space-y-4 text-left">
                 <input type="text" id="l_user" placeholder="Username" class="w-full glass-input rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-primary" required>
-                <input type="password" id="l_pass" placeholder="Password" class="w-full glass-input rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-primary" required>
+                <div class="relative"><input type="password" id="l_pass" placeholder="Password" class="w-full glass-input rounded-xl pl-4 pr-12 py-3 outline-none focus:ring-2 focus:ring-primary" required>
+                    <button type="button" onclick="togglePw(this)" aria-label="Tampilkan password" class="absolute right-1.5 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center text-slate-400 hover:text-slate-600"><i data-feather="eye" class="w-5 h-5"></i></button></div>
                 <button type="submit" id="btnLogin" class="w-full bg-primary hover:bg-primaryDark text-white font-medium py-3 rounded-xl transition-colors shadow-lg shadow-slate-900/15">Masuk</button>
             </form>
             <button onclick="switchView('form')" class="mt-4 block mx-auto text-sm text-primary">Kembali ke form</button>
@@ -622,10 +623,10 @@
                 </div>
                 <button type="button" onclick="toggleSidebar()" id="btnSide" title="Ciutkan menu" aria-label="Ciutkan menu" class="hidden md:flex items-center justify-center p-1.5 rounded-lg text-slate-400 hover:text-primary hover:bg-white/60 transition-colors"><i data-feather="chevrons-left" class="w-4 h-4"></i></button>
             </div>
-            <nav class="fixed md:static bottom-0 inset-x-0 z-30 flex md:block justify-around gap-1 md:gap-0 bg-white/85 md:bg-transparent md:backdrop-blur-none border-t md:border-0 border-slate-200 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:p-0 md:space-y-2 md:flex-1 shadow-[0_-4px_20px_rgba(99,102,241,0.08)] md:shadow-none">
-                <a href="#" onclick="switchUnit('TK IT')" id="nav_TK IT" data-short="TK" title="TK IT" class="nav-item flex flex-col md:flex-row flex-1 md:flex-none items-center justify-center md:justify-start px-2 py-3 md:p-3 rounded-xl text-sm text-slate-600 hover:bg-white/60 transition-colors font-medium">TK IT</a>
-                <a href="#" onclick="switchUnit('SD IT')" id="nav_SD IT" data-short="SD" title="SD IT" class="nav-item flex flex-col md:flex-row flex-1 md:flex-none items-center justify-center md:justify-start px-2 py-3 md:p-3 rounded-xl text-sm text-slate-600 hover:bg-white/60 transition-colors font-medium">SD IT</a>
-                <a href="#" onclick="switchUnit('SMP IT')" id="nav_SMP IT" data-short="SMP" title="SMP IT" class="nav-item flex flex-col md:flex-row flex-1 md:flex-none items-center justify-center md:justify-start px-2 py-3 md:p-3 rounded-xl text-sm text-slate-600 hover:bg-white/60 transition-colors font-medium">SMP IT</a>
+            <nav class="fixed md:static bottom-[max(0.75rem,env(safe-area-inset-bottom))] inset-x-3 md:inset-x-auto z-30 flex md:block justify-around gap-1 md:gap-0 bg-white/95 md:bg-transparent backdrop-blur md:backdrop-blur-none border md:border-0 border-slate-200 rounded-2xl md:rounded-none p-1.5 md:p-0 md:space-y-2 md:flex-1 shadow-[0_8px_24px_rgba(0,0,0,0.12)] md:shadow-none">
+                <a href="#" onclick="switchUnit('TK IT')" id="nav_TK IT" data-short="TK" title="TK IT" class="nav-item flex flex-col md:flex-row flex-1 md:flex-none items-center justify-center md:justify-start px-2 py-2.5 md:p-3 rounded-xl text-sm text-slate-600 hover:bg-white/60 transition-colors font-medium">TK IT</a>
+                <a href="#" onclick="switchUnit('SD IT')" id="nav_SD IT" data-short="SD" title="SD IT" class="nav-item flex flex-col md:flex-row flex-1 md:flex-none items-center justify-center md:justify-start px-2 py-2.5 md:p-3 rounded-xl text-sm text-slate-600 hover:bg-white/60 transition-colors font-medium">SD IT</a>
+                <a href="#" onclick="switchUnit('SMP IT')" id="nav_SMP IT" data-short="SMP" title="SMP IT" class="nav-item flex flex-col md:flex-row flex-1 md:flex-none items-center justify-center md:justify-start px-2 py-2.5 md:p-3 rounded-xl text-sm text-slate-600 hover:bg-white/60 transition-colors font-medium">SMP IT</a>
             </nav>
             <div class="flex md:block gap-1 md:border-t border-slate-200/60 md:pt-4 md:mt-4">
                 <button onclick="openSettings()" title="Pengaturan" aria-label="Pengaturan" class="md:w-full text-left flex items-center p-2.5 md:p-3 text-sm text-slate-500 hover:text-primary transition-colors"><i data-feather="settings" class="ic-nav w-5 h-5 md:w-4 md:h-4 md:mr-2"></i><span class="hidden md:inline">Pengaturan</span></button>
@@ -1267,7 +1268,7 @@
         if(!IS_PREVIEW) {
             sendToGAS({ action: 'verifyLogin', user: u, pass: p })
             .then(data => {
-                if(data.success && data.status === 'SUCCESS' && data.token) { ADMIN_CRED = { user: u, token: data.token }; $('l_pass').value = ''; switchView('admin'); }
+                if(data.success && data.status === 'SUCCESS' && data.token) { ADMIN_CRED = { user: u, token: data.token }; $('l_pass').value = ''; if ($('l_pass').type === 'text') togglePw($('l_pass').nextElementSibling); switchView('admin'); }
                 else toast(data.success === false && data.error ? data.error : "Username atau Password salah!");
                 btn.innerText = "Masuk";
             }).catch(err => {
@@ -1361,6 +1362,12 @@
             escSet('No. HP sama dengan: ' + dl.filter(x => x.id !== row.id).map(x => formatWIBDate(x.tgl) + ' (' + x.jenjang + ')').join(', ')) + '">Ganda ×' + dl.length + '</span>' : '';
     }
     function ketClass(k) { return k === 'Lanjut' ? ' m-st-lanjut' : (k === 'Tidak' ? ' m-st-tidak' : ' m-st-belum'); }
+    function togglePw(b) {
+        const i = $('l_pass'), show = i.type === 'password';
+        i.type = show ? 'text' : 'password';
+        b.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
+        b.innerHTML = '<i data-feather="' + (show ? 'eye-off' : 'eye') + '" class="w-5 h-5"></i>'; feather.replace();
+    }
     function toggleSwipe(b) { const s = b.closest('.m-swipe'), was = s.classList.contains('open'); closeSwipes(); s.classList.toggle('open', !was); }
     function closeSwipes() { document.querySelectorAll('.m-swipe.open').forEach(o => o.classList.remove('open')); }
 
