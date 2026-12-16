@@ -395,6 +395,10 @@
         .m-under svg { width: 18px; height: 18px; }
         .m-swipe .m-card { position: relative; z-index: 1; transition: transform .22s ease; touch-action: pan-y; }
         .m-swipe.dragging .m-card { transition: none; }
+        .m-more { min-width: 36px; height: 36px; margin: -6px -6px -6px 0; font-size: 1.25rem; line-height: 1; color: #6A6A66; border-radius: 8px; }
+        .skel { background: #E4E4E0; animation: skel 1.2s ease-in-out infinite alternate; }
+        @keyframes skel { to { opacity: .5; } }
+        @media (prefers-reduced-motion: reduce) { .skel { animation: none; } }
         .m-swipe.open .m-card { transform: translateX(-128px); }
         .m-wa { flex: none; display: inline-flex; align-items: center; gap: .3rem; padding: .18rem .6rem .18rem .45rem; border-radius: 999px; background: rgba(220, 252, 231, 0.85); color: #15803D; font-size: .72rem; font-weight: 600; text-decoration: none; }
         .m-wa svg { width: 13px; height: 13px; }
@@ -593,7 +597,13 @@
     <!-- 2. VIEW: LOGIN ADMIN -->
     <div id="viewLogin" class="hidden min-h-screen flex items-center justify-center p-4">
         <div class="glass-panel w-full max-w-[360px] rounded-3xl p-8">
-            <h2 class="text-xl font-medium text-slate-900 mb-6">Admin PPDB</h2>
+            <div class="flex justify-center space-x-3 mb-3">
+                <img src="https://i.ibb.co.com/hJNMvBsY/logo-tk.png" alt="Logo TK" class="logo-unit">
+                <img src="https://i.ibb.co.com/FkVHd58j/logo-sd.png" alt="Logo SD" class="logo-unit">
+                <img src="https://i.ibb.co.com/gHhVpWq/logo-smp.png" alt="Logo SMP" class="logo-unit">
+            </div>
+            <p class="text-center text-slate-500 text-sm mb-5">SIT Al Madani Kuningan - Jawa Barat</p>
+            <h2 class="text-xl font-medium text-slate-900 mb-6 text-center">Admin PPDB</h2>
             <form onsubmit="doLogin(event)" class="space-y-4 text-left">
                 <input type="text" id="l_user" placeholder="Username" class="w-full glass-input rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-primary" required>
                 <input type="password" id="l_pass" placeholder="Password" class="w-full glass-input rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-primary" required>
@@ -628,7 +638,7 @@
             <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-3 mb-4 md:mb-8">
                 <div>
                     <h2 class="text-xl md:text-2xl font-medium text-slate-900" id="dashTitle">Dashboard TK IT</h2>
-                    <p class="text-sm md:text-base text-slate-500">Tahun ajaran <span id="dashTahun">...</span></p>
+                    <p id="dashTahunRow" class="text-sm md:text-base text-slate-500 hidden">Tahun ajaran <span id="dashTahun"></span></p>
                     <div class="flex items-center flex-wrap gap-2 mt-1.5">
                         <span id="saveChip" class="save-chip hidden"></span>
                         <span id="lastSync" class="text-xs text-slate-400"></span>
@@ -643,6 +653,7 @@
 
             <!-- Metrik Cards -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6" id="metricCards"></div>
+            <div id="trendChart" class="mb-6"></div>
 
             <div class="glass-panel rounded-2xl overflow-hidden">
                 <div class="flex gap-6 border-b border-slate-200 px-4">
@@ -905,6 +916,7 @@
     const GAS_URL = "https://script.google.com/macros/s/AKfycbzzAkJK41T51n7Cl52tt6eSShauj5TDrBGemawTqCKC7hujv-n0yg3_wOVEOU1dLVI9/exec"; 
     
     let dbData = [];
+    let loadState = 'ok'; // 'loading' | 'ok' | 'err': dipakai renderDashboard agar 0 saat memuat tidak tampak seperti data
     let currentUnit = 'TK IT';
     let currentSub = 'awal';
     
@@ -1122,6 +1134,8 @@
         }
         if(view === 'admin') {
             $('viewAdmin').classList.remove('hidden');
+            $('dashTahunRow').classList.add('hidden');
+            if(!IS_PREVIEW) loadState = 'loading';
             switchUnit('TK IT'); 
             if(!IS_PREVIEW) loadDataServer();
             loadTahunAjaran();
@@ -1266,11 +1280,13 @@
     // LOAD DATA DASHBOARD
     function loadDataServer() {
         $('dashTitle').innerText = "Memuat data...";
+        if (loadState === 'err') { loadState = 'loading'; renderDashboard(); }
         api({ action: 'getAllData' })
         .then(data => {
-            if(data.success) { dbData = data.data; setLastSync(); switchUnit(currentUnit); }
-            else { $('dashTitle').innerText = "Gagal memuat data"; if (ADMIN_CRED) toast('Gagal memuat data: ' + data.error); }
+            if(data.success) { dbData = data.data; loadState = 'ok'; setLastSync(); switchUnit(currentUnit); }
+            else { loadState = 'err'; renderDashboard(); $('dashTitle').innerText = "Gagal memuat data"; if (ADMIN_CRED) toast('Gagal memuat data: ' + data.error); }
         }).catch(err => {
+            loadState = 'err'; renderDashboard();
             $('dashTitle').innerText = "Gagal memuat data";
             toast('Gangguan jaringan saat memuat data.');
         });
@@ -1345,6 +1361,7 @@
             escSet('No. HP sama dengan: ' + dl.filter(x => x.id !== row.id).map(x => formatWIBDate(x.tgl) + ' (' + x.jenjang + ')').join(', ')) + '">Ganda ×' + dl.length + '</span>' : '';
     }
     function ketClass(k) { return k === 'Lanjut' ? ' m-st-lanjut' : (k === 'Tidak' ? ' m-st-tidak' : ' m-st-belum'); }
+    function toggleSwipe(b) { const s = b.closest('.m-swipe'), was = s.classList.contains('open'); closeSwipes(); s.classList.toggle('open', !was); }
     function closeSwipes() { document.querySelectorAll('.m-swipe.open').forEach(o => o.classList.remove('open')); }
 
     function cardAwal(row, dupBadge) {
@@ -1356,7 +1373,8 @@
             '<div class="m-under"><button type="button" class="u-edit" onclick="closeSwipes();openEdit(\'' + row.id + '\')" aria-label="Edit data"><i data-feather="edit-2"></i>Edit</button>' +
             '<button type="button" class="u-del" onclick="closeSwipes();deleteTamuUI(\'' + row.id + '\')" aria-label="Hapus data"><i data-feather="trash-2"></i>Hapus</button></div>' +
             '<article class="m-card">' +
-            '<div class="m-head"><div class="m-title">' + escSet(row.ortu) + '</div><span class="m-date">' + formatWIBDate(row.tgl) + '</span></div>' +
+            '<div class="m-head"><div class="m-title">' + escSet(row.ortu) + '</div><div class="flex items-center gap-1"><span class="m-date">' + formatWIBDate(row.tgl) + '</span>' +
+            '<button type="button" class="m-more" onclick="toggleSwipe(this)" aria-label="Edit atau hapus">\u22EF</button></div></div>' +
             '<div class="m-line"><i data-feather="phone" class="m-ic"></i><a href="tel:' + escSet(hp) + '" class="m-tel">' + escSet(hp) + '</a>' + dupBadge + waButton(hp) + '</div>' +
             '<p class="m-addr">' + escSet(row.alamat) + '</p>' +
             '<div class="m-chips"><span class="m-chip">' + escSet(row.metode) + '</span>' + subChip + '</div>' +
@@ -1954,7 +1972,7 @@
     // PENGATURAN SISTEM PPDB
     // ==========================================
     let ADMIN_CRED = null;
-    function setDashTahun(t) { $('dashTahun').innerText = t || '-'; }
+    function setDashTahun(t) { $('dashTahun').innerText = t || '-'; $('dashTahunRow').classList.remove('hidden'); }
     function loadTahunAjaran() {
         if (IS_PREVIEW) { setDashTahun(SET_DEFAULT.tahun_ajaran); return; }
         api({ action: 'getPengaturan' }).then(d => { if (d.success) setDashTahun(d.data.tahun_ajaran); }).catch(() => {});
@@ -2147,6 +2165,22 @@
     }
 
     // Kartu statistik seragam. groups: [judul, [[nama, jumlah, warna], ...]]
+    // Tamu per minggu (Senin-Minggu, WIB), 8 minggu terakhir, jenjang yang sedang dibuka
+    function trendHtml(rows) {
+        const wk = ms => Math.floor((Math.floor((ms + 252e5) / 864e5) - 4) / 7); // 252e5 = +7 jam (WIB); hari ke-4 sejak 1970 = Senin
+        const now = wk(Date.now()), N = 8, cnt = new Array(N).fill(0);
+        rows.forEach(r => { const t = new Date(r.tgl).getTime(); if (isNaN(t)) return; const i = N - 1 - (now - wk(t)); if (i >= 0 && i < N) cnt[i]++; });
+        if (!cnt.some(Boolean)) return '';
+        const max = Math.max(...cnt), bln = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+        const cols = cnt.map((n, i) => {
+            const d = new Date(((now - (N - 1 - i)) * 7 + 4) * 864e5);
+            return '<div class="flex-1 flex flex-col items-center justify-end h-full min-w-0"><span class="text-xs text-slate-600 tabular-nums mb-1">' + n + '</span>' +
+                '<div style="width:100%;max-width:36px;height:' + Math.max(n / max * 100, n ? 4 : 1) + '%;background:' + (i === N - 1 ? C_HIJAU : C_MUDA) + ';border-radius:4px 4px 0 0"></div>' +
+                '<span class="text-[11px] text-slate-400 mt-1 whitespace-nowrap">' + d.getUTCDate() + ' ' + bln[d.getUTCMonth()] + '</span></div>';
+        }).join('');
+        return '<div class="glass-card p-4 rounded-2xl"><p class="text-sm text-slate-500 mb-3">Tamu per minggu <span class="text-slate-400">(awal minggu, 8 minggu terakhir)</span></p>' +
+            '<div class="flex items-end gap-2" style="height:140px">' + cols + '</div></div>';
+    }
     function statCard(...groups) {
         return '<div class="glass-card p-4 rounded-2xl stat">' + groups.map(([title, items]) => {
             const bar = items.length > 1 ? '<div class="stat-bar">' + items.map(([, n, c]) => '<i style="flex:' + n + ';background:' + c + '"></i>').join('') + '</div>' : '';
@@ -2161,8 +2195,20 @@
         const tbody = $('tableBody');
         const thead = $('tableHead');
         const metrics = $('metricCards');
-        tbody.innerHTML = ''; metrics.innerHTML = '';
+        tbody.innerHTML = ''; metrics.innerHTML = ''; $('trendChart').innerHTML = '';
         const mlist = $('mobileList'); mlist.innerHTML = '';
+        if (loadState !== 'ok') {
+            const sk = '<div class="skel h-24 rounded-2xl"></div>';
+            const isErr = loadState === 'err';
+            const msg = isErr
+                ? '<div class="text-center text-slate-500 text-sm py-14">Data tidak bisa dimuat. Periksa koneksi, lalu <button type="button" class="text-primary underline" onclick="loadDataServer()">coba lagi</button>.</div>'
+                : '<div class="space-y-3 py-2" aria-busy="true"><div class="skel h-20 rounded-2xl"></div><div class="skel h-20 rounded-2xl"></div><div class="skel h-20 rounded-2xl"></div></div>';
+            if (!isErr) metrics.innerHTML = sk + sk + sk;
+            thead.innerHTML = '';
+            tbody.innerHTML = '<tr><td class="p-4">' + msg + '</td></tr>';
+            mlist.innerHTML = msg;
+            return;
+        }
         DUP = buildDup();
         syncFilterBar();
         syncSortSelect();
@@ -2188,6 +2234,7 @@
                 statCard(['Total tamu', [['', dataUnit.length]]]) +
                 statCard(['Metode survei', [['Offline', mOff, C_MUDA], ['Online', mOn, C_HIJAU]]]) +
                 statCard(['Keterangan', [['Lanjut', mSdh, C_HIJAU], ['Belum', mBlm, C_KUNING], ['Tidak', mBatal, C_MERAH]]]);
+            $('trendChart').innerHTML = trendHtml(dataUnit);
 
             let subHeaderHtml = '';
             if(currentUnit === 'TK IT') subHeaderHtml = '<th class="py-4 px-6 font-medium whitespace-nowrap">Kelompok</th>';
@@ -2356,8 +2403,12 @@
 
         // Pesan jika tidak ada data yang cocok
         if(!dataTampil.length) {
-            tbody.innerHTML = '<tr><td colspan="10" class="py-16 text-center text-slate-400 text-sm">Tidak ada data yang cocok.</td></tr>';
-            mlist.innerHTML = '<div class="text-center text-slate-400 text-sm py-14">Tidak ada data yang cocok.</div>';
+            const nBase = currentSub === 'awal' ? dataUnit.length : dataUnit.filter(d => d.ket === 'Lanjut').length;
+            const msg = nBase ? 'Tidak ada data yang cocok. Ubah atau hapus filter.'
+                : (currentSub === 'awal' ? 'Belum ada tamu di ' + currentUnit + '. Data muncul di sini setelah orang tua mengisi buku tamu.'
+                : 'Belum ada yang lanjut mendaftar. Ubah keterangan tamu menjadi Lanjut di tab Data awal.');
+            tbody.innerHTML = '<tr><td colspan="10" class="py-16 text-center text-slate-400 text-sm">' + msg + '</td></tr>';
+            mlist.innerHTML = '<div class="text-center text-slate-400 text-sm py-14">' + msg + '</div>';
         }
 
         // Update Pagination UI
