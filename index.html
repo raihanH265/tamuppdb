@@ -2319,9 +2319,10 @@
             let mOff = dataTampil.filter(d=>d.metode.includes('Offline')).length;
             let mOn = dataTampil.filter(d=>d.metode.includes('Online')).length;
             const jk = (list, a, b) => [[a, list.filter(d => d.jk === 'Laki-laki').length, C_HIJAU], [b, list.filter(d => d.jk === 'Perempuan').length, C_MUDA]];
+            const nMundur = dataTampil.filter(d => d.mundur === 'Ya').length;
             const bagian = { 'TK IT': ['Kelompok A', 'Kelompok B'], 'SMP IT': ['Boarding', 'Reguler'] }[currentUnit];
             metrics.innerHTML =
-                statCard(['Siswa lanjut', [['', dataTampil.length]]], ['Tidak dilanjutkan', [['', dataTampil.filter(d => d.mundur === 'Ya').length]]]) +
+                statCard(['Siswa lanjut (total ' + dataTampil.length + ')', [['Dilanjutkan', dataTampil.length - nMundur, C_HIJAU], ['Tidak dilanjutkan', nMundur, C_MERAH]]]) +
                 statCard(['Metode survei', [['Offline', mOff, C_MUDA], ['Online', mOn, C_HIJAU]]]) +
                 (bagian ? statCard(...bagian.map(n => [n, jk(dataTampil.filter(d => d.sub === n), 'L', 'P')]))
                         : statCard(['Semua siswa', jk(dataTampil, 'Laki-laki', 'Perempuan')]));
