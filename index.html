@@ -489,12 +489,17 @@
     <!-- 1. VIEW: FORMULIR PUBLIK -->
     <div id="viewForm" class="min-h-screen py-10 px-4 flex justify-center items-start">
         <div class="glass-panel w-full max-w-3xl rounded-3xl p-6 md:p-10">
-            <div class="flex justify-end -mt-2 md:-mt-4 mb-2">
-              <button type="button" onclick="switchView('login')" title="Login admin" aria-label="Login admin" class="w-10 h-10 flex items-center justify-center rounded-full border border-slate-200 text-slate-500 hover:text-primary hover:bg-slate-50"><i data-feather="user" class="w-5 h-5"></i></button>
-            </div>
             <div class="flex flex-col md:flex-row justify-between items-center mb-8 border-b border-slate-200/60 pb-6">
                 <div class="mb-4 md:mb-0 text-center md:text-left">
-                    <h1 class="text-2xl font-medium text-slate-900">Buku tamu survei PPDB</h1>
+                    <div class="flex items-center justify-center md:justify-start gap-1">
+                        <h1 class="text-2xl font-medium text-slate-900">Buku tamu survei PPDB</h1>
+                        <div class="relative">
+                            <button type="button" onclick="toggleAdminMenu(event)" aria-label="Menu" class="w-9 h-9 flex items-center justify-center rounded-full text-2xl leading-none text-slate-400 hover:bg-slate-100 hover:text-slate-600">⋯</button>
+                            <div id="adminMenu" class="hidden absolute right-0 top-full mt-1 z-20 bg-white border border-slate-200 rounded-xl shadow-lg p-1">
+                                <button type="button" onclick="switchView('login')" class="flex items-center gap-2 whitespace-nowrap px-4 py-2.5 rounded-lg text-sm text-slate-700 hover:bg-slate-50"><i data-feather="user" class="w-4 h-4"></i> Login Admin</button>
+                            </div>
+                        </div>
+                    </div>
                     <p class="text-slate-500 text-sm">SIT Al Madani Kuningan - Jawa Barat</p>
                 </div>
                 <div class="flex space-x-3">
@@ -1364,6 +1369,8 @@
             escSet('No. HP sama dengan: ' + dl.filter(x => x.id !== row.id).map(x => formatWIBDate(x.tgl) + ' (' + x.jenjang + ')').join(', ')) + '">Ganda ×' + dl.length + '</span>' : '';
     }
     function ketClass(k) { return k === 'Lanjut' ? ' m-st-lanjut' : (k === 'Tidak' ? ' m-st-tidak' : ' m-st-belum'); }
+    function toggleAdminMenu(e) { e.stopPropagation(); $('adminMenu').classList.toggle('hidden'); }
+    document.addEventListener('click', () => $('adminMenu').classList.add('hidden'));
     function togglePw(b) {
         const i = $('l_pass'), show = i.type === 'password';
         i.type = show ? 'text' : 'password';
